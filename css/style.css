@@ -520,7 +520,11 @@ em { font-style: italic; }
   /* Breda collage-bilder: större och svepbara i sidled */
   .media-frame--swipe { overflow-x: auto; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; border-radius: 0; }
   .media-frame--swipe::-webkit-scrollbar { display: none; }
-  .media-frame--swipe picture { width: max-content; }
+  .media-frame--swipe { display: flex; }
+  .media-frame--swipe picture { display: contents; }
+  /* luft efter sista bilden – webbläsare räknar inte med padding i slutet av en svepbar rad */
+  .phones::after, .media-frame--swipe::after { content: ""; flex: 0 0 4px; }
+  .media-frame--swipe::after { flex-basis: 20px; }
   .media-frame--swipe img { width: auto; height: 320px; max-width: none; border-radius: 2px; }
   .media-frame--appstore img { width: 600px; object-fit: cover; }  /* beskär den beige kanten i bilden */
   /* Hero: beskär tom yta runt enheterna */
