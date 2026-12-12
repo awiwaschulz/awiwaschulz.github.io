@@ -256,9 +256,11 @@ em { font-style: italic; }
 .tool p { margin-top: 12px; font-size: 16px; line-height: 1.55; color: var(--ink-75); }
 
 .timeline { position: relative; display: grid; gap: 56px; padding-left: 40px; }
-.timeline::before { content: ""; position: absolute; left: 46px; top: 16px; bottom: 24px; width: 1px; background: rgb(121 13 22 / .35); }
+.timeline::before { content: ""; position: absolute; left: 45.5px; top: 16px; bottom: 24px; width: 1px; background: rgb(121 13 22 / .35); }
 .job { display: grid; grid-template-columns: 64px 400px 1px 1fr; align-items: start; }
-.job__dot { width: 64px; height: 22px; }
+.job__dot { position: relative; z-index: 1; width: 64px; height: 22px; }
+.job__dot::before { content: ""; position: absolute; left: 0; top: 10px; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; background: var(--wine); }
+.job__dot--outline::before { background: var(--beige); border: 1.5px solid var(--wine); }  /* fylld, så linjen inte syns igenom */
 .job__head { display: grid; gap: 6px; justify-items: start; padding-right: 24px; }
 .job__head h3 { font-weight: 500; font-size: 28px; line-height: 1.2; letter-spacing: -.01em; }
 .job__role { font-size: 17px; line-height: 1.3; color: var(--ink-75); }
@@ -473,7 +475,7 @@ em { font-style: italic; }
   .job__divider { display: none; }
   .job__desc { grid-column: 2; padding-left: 0; }
   .timeline { padding-left: 0; }
-  .timeline::before { left: 6px; }
+  .timeline::before { left: 5.5px; }
   .note { grid-template-columns: 1fr; }
 }
 
@@ -573,7 +575,7 @@ em { font-style: italic; }
   .skills > div { flex: 1 1 140px; }
   .job__head h3 { font-size: 22px; }
   .job__desc { font-size: 15px; }
-  .collage { aspect-ratio: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .collage { aspect-ratio: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: 92%; margin-inline: auto; }  /* luft så de roterade bilderna inte når kanten */
   .collage__quote, .polaroid { position: relative; inset: auto; width: auto; height: auto; }
   .collage__quote { grid-column: 1 / -1; max-width: 442px; margin-bottom: 12px; font-size: 22px; }
   .polaroid--cats { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 732 / 499; }
