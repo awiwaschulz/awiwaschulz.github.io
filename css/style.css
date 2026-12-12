@@ -110,6 +110,9 @@ em { font-style: italic; }
 .hero__grid > .focus-list, .hero__grid > .hero__kicker { grid-area: list; }
 .hero__grid > .hero__lede { grid-area: lede; }
 .hero__grid > .hero__title { grid-area: title; }
+.hero__grid--named { grid-template-areas: "list lede" "name name" "title title"; }
+.hero__name { grid-area: name; margin-top: 180px; font-family: var(--mono); font-size: 12px; letter-spacing: .02em; line-height: normal; color: rgb(189 0 48 / .85); }
+.hero__grid--named .hero__title { margin-top: 20px; }
 .focus-list { display: grid; gap: 10px; font-family: var(--mono); font-size: 12px; line-height: normal; color: rgb(189 0 48 / .85); }
 .focus-list li { display: flex; gap: 29px; letter-spacing: .02em; }
 .focus-list span { color: rgb(189 0 48 / .78); letter-spacing: 0; }
@@ -441,6 +444,7 @@ em { font-style: italic; }
 
 @media (max-width: 1024px) {
   .hero__title { margin-top: 120px; }
+  .hero__name { margin-top: 120px; }
   .case-hero .hero__title { margin-top: 110px; }
   .meta { grid-template-columns: repeat(2, 1fr); }
   .carousel__track > li { width: min(70vw, 590px); }
@@ -505,6 +509,9 @@ em { font-style: italic; }
   .focus-list span { color: var(--wine); }
   .hero__lede, .case-hero .hero__lede { width: auto; margin-top: 24px; font-size: 15px; color: var(--crimson); }
   .hero__title { margin-top: 72px; line-height: 1.08; letter-spacing: 0; }
+  .hero__grid--named { grid-template-areas: "list" "name" "title" "lede"; }
+  .hero__name { margin-top: 72px; font-size: 11px; color: var(--wine); }
+  .hero__grid--named .hero__title { margin-top: 14px; }
   .case-hero .hero__title { margin-top: 56px; }
   .case-hero { padding-bottom: 32px; }
   .meta { gap: 20px; }
