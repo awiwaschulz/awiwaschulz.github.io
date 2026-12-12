@@ -538,6 +538,9 @@ em { font-style: italic; }
   .carousel__track { gap: 16px; }
   .carousel__track > li { width: min(80vw, 316px); }
   .case-card__media { aspect-ratio: 316 / 236; }
+  .case-card__media--product picture { width: 87% !important; }
+  .case-card__media--squid picture { width: 97% !important; }  /* bilden har inbakad kant + skugga */
+  .case-card__media--brand picture { width: 89% !important; }
   .case-card__title { font-size: 17px; }
   .case-card__desc { font-size: 14px; }
   .case-card__tags { font-size: 10px; }
