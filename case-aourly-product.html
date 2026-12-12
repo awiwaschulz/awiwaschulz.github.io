@@ -61,7 +61,7 @@
       <h1 class="hero__title hero__title--page"><span>Making independent work </span><em>easier to manage.</em></h1>
     </div>
     <dl class="meta">
-      <div><dt>Role</dt><dd>Product Designer</dd></div>
+      <div><dt>Role</dt><dd>Sole Product Designer</dd></div>
       <div><dt>Scope</dt><dd>End-to-end product design</dd></div>
       <div><dt>Team</dt><dd>CEO, Developer</dd></div>
       <div><dt>Timeline</dt><dd>November 2025 – Present</dd></div>
@@ -76,10 +76,10 @@
       <div class="section-head" data-reveal><div class="section-head__title"><span class="section-head__num">(01)</span><h2 id="impact-title">Impact</h2></div></div>
       <div class="rule" data-reveal></div>
       <div class="grid-2 impact">
-        <div data-reveal><h3>Simplified everyday administration</h3><p>Redesigned workflows make it easier for consultants to track time, manage expenses and send invoices, with clearer steps and fewer uncertainties along the way.</p></div>
-        <div data-reveal style="--d:1"><h3>A more connected product experience</h3><p>Assignments, time tracking, invoicing and financial management are connected through a consistent experience, making it easier to manage an independent business in one place.</p></div>
-        <div data-reveal><h3>Greater financial understanding</h3><p>New financial overviews and AI-driven insights give consultants a clearer understanding of their business performance, expenses and available salary.</p></div>
-        <div data-reveal style="--d:1"><h3>A smoother start</h3><p>A redesigned onboarding experience introduces the product’s value, guides users through setup and helps them get started with greater confidence.</p></div>
+        <div data-reveal><h3>Simplified everyday administration</h3><p>Time tracking, expenses and invoicing were restructured into clearer, step-by-step workflows, shaped by where test participants were unsure what to do next.</p></div>
+        <div data-reveal style="--d:1"><h3>A more connected product experience</h3><p>Assignments, time tracking, invoicing and financial management now share one structure and a consistent set of interaction patterns, so the product works as a single tool rather than a collection of separate features.</p></div>
+        <div data-reveal><h3>Clearer financial overview</h3><p>New financial overviews and AI insights present performance, expenses and available salary in a form designed to be read at a glance and acted on.</p></div>
+        <div data-reveal style="--d:1"><h3>A smoother start</h3><p>A redesigned onboarding introduces the product’s value and guides new users through setup step by step, informed by observations from usability testing.</p></div>
       </div>
       <figure class="feedback" data-reveal>
         <p class="label label--wine">User feedback</p>
@@ -136,8 +136,8 @@
       <div class="ds">
         <div data-reveal>
           <h3>Designing for a growing product</h3>
-          <p>I built Aourly’s design system from scratch, defining colour and typography foundations, variables, reusable components and interaction patterns in Figma.</p>
-          <p>The system established a consistent design language across the application, supported collaboration with development and made it easier to introduce new functionality as the product evolved. Colour variables were structured to support both light and dark mode, which I designed and implemented across the application.</p>
+          <p>I built Aourly’s design system from scratch in Figma. It is structured in layers: colour and typography foundations, semantic tokens that describe purpose rather than appearance, and a library of reusable components and interaction patterns built on top of them.</p>
+          <p>Because components reference semantic tokens, light and dark mode run on the same components: switching theme changes token values, not designs. I designed and implemented dark mode across the application on this basis. The system gives the product one consistent design language, lets new features build on existing patterns, and gives development a shared vocabulary of named tokens and components to work from. Colour tokens were checked for contrast, so accessible colour combinations are built into the system rather than decided screen by screen.</p>
         </div>
         <div class="ds__image" data-reveal style="--d:1"><picture><source type="image/avif" srcset="img/aourly-product/design-system-760.avif 760w, img/aourly-product/design-system-1512.avif 1512w" sizes="(max-width: 1024px) calc(100vw - 40px), 756px"><img src="img/aourly-product/design-system-1512.jpg" srcset="img/aourly-product/design-system-760.jpg 760w, img/aourly-product/design-system-1512.jpg 1512w" sizes="(max-width: 1024px) calc(100vw - 40px), 756px" width="760" height="522" alt="Overview of the Aourly component library: buttons, icons, forms, navigation, cards, dashboard widgets and more." loading="lazy" decoding="async"></picture></div>
       </div>
@@ -164,13 +164,14 @@
         <div class="statement" data-reveal style="--d:1">
           <p class="label label--wine">Key insight</p>
           <p>Users generally understood the functionality once they found it, <em>but often had to figure out what to do next.</em></p>
+          <p>After the redesign, 5 of 5 participants completed onboarding and invoicing.</p>
         </div>
       </div>
-      <p class="label label--muted" style="margin-top:48px" data-reveal>Selected improvements</p>
+      <p class="label label--muted" style="margin-top:48px" data-reveal>From insights to design decisions</p>
       <div class="grid-3 numbered numbered--inline" style="margin-top:18px">
-        <div data-reveal style="--d:0"><h3><span class="num">01.</span><span class="t">Onboarding</span></h3><p>Introduced a guided product tour, progress indicators and clearer assignment setup.</p></div>
-        <div data-reveal style="--d:1"><h3><span class="num">02.</span><span class="t">Guided setup</span></h3><p>Added progress indicators and structured payment options to simplify assignment setup.</p></div>
-        <div data-reveal style="--d:2"><h3><span class="num">03.</span><span class="t">Invoicing</span></h3><p>Added a visual invoice preview to reduce uncertainty before sending an invoice.</p></div>
+        <div data-reveal style="--d:0"><h3><span class="num">01.</span><span class="t">Onboarding</span></h3><p>New users understood the features once they found them, but were unsure where to start after signing up. I added a guided product tour that introduces the core areas, progress indicators that show where they are in setup, and made creating the first assignment a clear starting point.</p></div>
+        <div data-reveal style="--d:1"><h3><span class="num">02.</span><span class="t">Guided setup</span></h3><p>When setting up an assignment, participants were unsure which payment option applied to them. I split the setup into clear steps with a progress indicator and grouped payment options into fixed price and recurring, so users choose based on how they actually get paid.</p></div>
+        <div data-reveal style="--d:2"><h3><span class="num">03.</span><span class="t">Invoicing</span></h3><p>Before sending, participants were uncertain what the invoice would look like and where it would go. I added a full visual preview of the invoice and a clear note of the recipient address, so users can check everything before sending.</p></div>
       </div>
       <div class="phones phones--flush">
         <div class="phone" data-reveal style="--d:0"><picture><img src="img/aourly-product/screen-onboarding-840.png" srcset="img/aourly-product/screen-onboarding-420.png 420w, img/aourly-product/screen-onboarding-840.png 840w, img/aourly-product/screen-onboarding-1236.png 1236w" sizes="(max-width: 720px) 375px, (max-width: 1240px) 38vw, 412px" width="420" height="812" alt="Onboarding screen “Samla ditt arbete” introducing the product." loading="lazy" decoding="async"></picture></div>
