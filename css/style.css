@@ -111,7 +111,7 @@ em { font-style: italic; }
 .hero__grid > .hero__lede { grid-area: lede; }
 .hero__grid > .hero__title { grid-area: title; }
 .hero__grid--named { grid-template-areas: "list lede" "name name" "title title"; }
-.hero__name { grid-area: name; margin-top: 180px; font-family: var(--mono); font-size: 12px; letter-spacing: .02em; line-height: normal; color: rgb(189 0 48 / .85); }
+.hero__name { grid-area: name; margin-top: 72px; font-family: var(--mono); font-size: 12px; letter-spacing: .02em; line-height: normal; color: rgb(189 0 48 / .85); }
 .hero__grid--named .hero__title { margin-top: 20px; }
 .focus-list { display: grid; gap: 10px; font-family: var(--mono); font-size: 12px; line-height: normal; color: rgb(189 0 48 / .85); }
 .focus-list li { display: flex; gap: 29px; letter-spacing: .02em; }
@@ -124,7 +124,7 @@ em { font-style: italic; }
 /* Case hero */
 .case-hero .hero__kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--red); text-transform: uppercase; }
 .case-hero .hero__lede { width: 364px; }
-.case-hero .hero__title { margin-top: 160px; }
+.case-hero .hero__title { margin-top: 100px; }
 .case-hero { padding-bottom: 48px; }
 .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 48px; padding-top: 28px; border-top: 1px solid rgb(131 0 0 / .3); }
 .meta dt { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: rgb(131 0 0 / .75); line-height: normal; }
@@ -443,8 +443,8 @@ em { font-style: italic; }
 
 @media (max-width: 1024px) {
   .hero__title { margin-top: 120px; }
-  .hero__name { margin-top: 120px; }
-  .case-hero .hero__title { margin-top: 110px; }
+  .hero__name { margin-top: 56px; }
+  .case-hero .hero__title { margin-top: 72px; }
   .meta { grid-template-columns: repeat(2, 1fr); }
   .carousel__track > li { width: min(70vw, 590px); }
   .case-card__media { height: auto; aspect-ratio: 590 / 380; }
@@ -509,9 +509,9 @@ em { font-style: italic; }
   .hero__lede, .case-hero .hero__lede { width: auto; margin-top: 24px; font-size: 15px; color: var(--crimson); }
   .hero__title { margin-top: 72px; line-height: 1.08; letter-spacing: 0; }
   .hero__grid--named { grid-template-areas: "list" "name" "title" "lede"; }
-  .hero__name { margin-top: 72px; font-size: 11px; color: var(--wine); }
+  .hero__name { margin-top: 36px; font-size: 11px; color: var(--wine); }
   .hero__grid--named .hero__title { margin-top: 14px; }
-  .case-hero .hero__title { margin-top: 56px; }
+  .case-hero .hero__title { margin-top: 40px; }
   .case-hero { padding-bottom: 32px; }
   .meta { gap: 20px; }
   .meta dd { font-size: 15px; }
