@@ -87,7 +87,10 @@
     const section = archive.closest('.archive');
     const cascade = () => {
       const cols = getComputedStyle(archive).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
-      [...archive.children].forEach((el, n) => {
+      /* i visuell ordning (CSS order på mobil), dolda bilder räknas inte */
+      [...archive.children].filter((el) => el.getClientRects().length)
+        .sort((a, b) => (+getComputedStyle(a).order) - (+getComputedStyle(b).order))
+        .forEach((el, n) => {
         if (!el.classList.contains('is-visible')) el.style.setProperty('--d', Math.floor(n / cols) + (n % cols));
       });
     };
@@ -96,7 +99,9 @@
 
     /* Loop: tre kolumner som glider oändligt. Originalen (ul) ligger kvar för skärmläsare;
        det synliga lagret är en aria-hidden kopia med två varv per kolumn (sömlöst vid -50 %). */
-    const mq = matchMedia('(min-width: 721px) and (hover: hover) and (prefers-reduced-motion: no-preference)');
+    const mq = matchMedia('(min-width: 721px) and (hover: hover) and (prefers-reduced-motion: no-preference), (max-width: 720px) and (prefers-reduced-motion: no-preference)');
+    const mobile = matchMedia('(max-width: 720px)');
+    let mode = '';
     const meta = section.querySelector('.section-head__meta');
     let loop = null, toggle = null, io = null, userPaused = false, offscreen = false, focused = false;
     const paint = () => {
@@ -111,14 +116,19 @@
       loop.className = 'archive-grid archive-loop';
       loop.setAttribute('aria-hidden', 'true');
       loop.dataset.reveal = 'loop';
-      [1, 2, 3].forEach((c, i) => {
+      mode = mobile.matches ? 'm' : 'd';
+      /* mobil: positionerna (--m) läses radvis, udda = vänster kolumn, jämna = höger; 06 är inte med */
+      const pos = (li) => parseInt(li.style.getPropertyValue('--m'), 10);
+      const mob = [...archive.querySelectorAll('li')].filter((li) => pos(li)).sort((a, b) => pos(a) - pos(b));
+      const groups = mode === 'm' ? [0, 1].map((r) => mob.filter((li) => pos(li) % 2 === (r ? 0 : 1)).map((li) => li.querySelector('figure')))
+        : [1, 2, 3].map((c) => [...archive.querySelectorAll(`li[data-col="${c}"] figure`)]);
+      groups.forEach((figs, i) => {
         const col = document.createElement('div');
         col.className = 'archive-loop__col';
         col.style.setProperty('--c', i);
         const track = document.createElement('div');
         track.className = 'archive-loop__track';
-        track.style.setProperty('--t', '60s');   /* samma tempo i alla kolumner */
-        const figs = [...archive.querySelectorAll(`li[data-col="${c}"] figure`)];
+        track.style.setProperty('--t', figs.length * 12 + 's');   /* 12 s per bild: samma tempo i alla kolumner */
         for (let round = 0; round < 2; round++) figs.forEach((f) => {
           const copy = f.cloneNode(true);
           copy.querySelectorAll('img').forEach((img) => { img.alt = ''; img.loading = 'eager'; });
@@ -146,11 +156,16 @@
     };
     const teardown = () => {
       io?.disconnect(); loop?.remove(); toggle?.remove();
-      loop = toggle = io = null;
+      loop = toggle = io = null; mode = '';
       section.classList.remove('is-looping');
       cascade();
     };
-    const sync = () => { if (mq.matches && !loop) build(); else if (!mq.matches && loop) teardown(); };
+    const sync = () => {
+      const want = mq.matches ? (mobile.matches ? 'm' : 'd') : '';
+      if (loop && want !== mode) teardown();
+      if (want && !loop) build();
+    };
+    mobile.addEventListener?.('change', sync);
     section.addEventListener('focusin', (e) => { focused = e.target !== toggle; paint(); });
     section.addEventListener('focusout', () => { focused = false; paint(); });
     document.addEventListener('visibilitychange', paint);
