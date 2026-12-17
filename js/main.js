@@ -81,17 +81,81 @@
     setTimeout(() => { set(); setInterval(set, 60000); }, 60000 - (Date.now() % 60000) + 50);
   }
 
-  /* Archive: diagonal kaskad, --d = rad + kolumn utifrån det faktiska antalet kolumner */
+  /* Archive: statiskt rutnät med diagonal kaskad (--d = rad + kolumn), eller loop på dator */
   const archive = document.querySelector('.archive-grid');
   if (archive) {
+    const section = archive.closest('.archive');
     const cascade = () => {
       const cols = getComputedStyle(archive).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
-      [...archive.children].filter((el) => el.getClientRects().length).forEach((el, n) => {
+      [...archive.children].forEach((el, n) => {
         if (!el.classList.contains('is-visible')) el.style.setProperty('--d', Math.floor(n / cols) + (n % cols));
       });
     };
     cascade();
     addEventListener('resize', cascade, { passive: true });
+
+    /* Loop: tre kolumner som glider oändligt. Originalen (ul) ligger kvar för skärmläsare;
+       det synliga lagret är en aria-hidden kopia med två varv per kolumn (sömlöst vid -50 %). */
+    const mq = matchMedia('(min-width: 721px) and (hover: hover) and (prefers-reduced-motion: no-preference)');
+    const meta = section.querySelector('.section-head__meta');
+    let loop = null, toggle = null, io = null, userPaused = false, offscreen = false, focused = false;
+    const paint = () => {
+      if (!loop) return;
+      loop.classList.toggle('is-paused', userPaused || offscreen || focused || document.hidden);
+      toggle.setAttribute('aria-pressed', String(userPaused));
+      toggle.setAttribute('aria-label', userPaused ? 'Play archive animation' : 'Pause archive animation');
+      toggle.textContent = userPaused ? 'Play ▶' : 'Pause ⏸';
+    };
+    const build = () => {
+      loop = document.createElement('div');
+      loop.className = 'archive-grid archive-loop';
+      loop.setAttribute('aria-hidden', 'true');
+      loop.dataset.reveal = 'loop';
+      [1, 2, 3].forEach((c, i) => {
+        const col = document.createElement('div');
+        col.className = 'archive-loop__col';
+        col.style.setProperty('--c', i);
+        const track = document.createElement('div');
+        track.className = 'archive-loop__track';
+        track.style.setProperty('--t', '60s');   /* samma tempo i alla kolumner */
+        const figs = [...archive.querySelectorAll(`li[data-col="${c}"] figure`)];
+        for (let round = 0; round < 2; round++) figs.forEach((f) => {
+          const copy = f.cloneNode(true);
+          copy.querySelectorAll('img').forEach((img) => { img.alt = ''; img.loading = 'eager'; });
+          track.append(copy);
+        });
+        col.append(track);
+        loop.append(col);
+      });
+      archive.after(loop);
+      section.classList.add('is-looping');
+
+      toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'archive-toggle label';
+      toggle.addEventListener('click', () => { userPaused = !userPaused; paint(); });
+      meta.append(toggle);
+
+      io = new IntersectionObserver(([e]) => {
+        offscreen = !e.isIntersecting;
+        if (e.isIntersecting) loop.classList.add('is-visible');
+        paint();
+      }, { threshold: 0.12 });
+      io.observe(loop);
+      paint();
+    };
+    const teardown = () => {
+      io?.disconnect(); loop?.remove(); toggle?.remove();
+      loop = toggle = io = null;
+      section.classList.remove('is-looping');
+      cascade();
+    };
+    const sync = () => { if (mq.matches && !loop) build(); else if (!mq.matches && loop) teardown(); };
+    section.addEventListener('focusin', (e) => { focused = e.target !== toggle; paint(); });
+    section.addEventListener('focusout', () => { focused = false; paint(); });
+    document.addEventListener('visibilitychange', paint);
+    mq.addEventListener?.('change', sync);
+    sync();
   }
 
   /* Räkna upp siffror (data-count) med samma ease-out som resten av sajten */

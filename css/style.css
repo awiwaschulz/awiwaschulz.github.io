@@ -464,6 +464,32 @@ em { font-style: italic; }
 }
 .dbox--accent { position: relative; }
 .dbox--accent::after { content: ""; position: absolute; inset: -5px; border: 1.5px solid var(--wine); border-radius: 4px; opacity: 0; pointer-events: none; }
+/* =========================================================
+   Archive-loop (dator med hover, JS och rörelse). Annars: statiskt rutnät.
+   Fönstret = 3 rader + 2 mellanrum; höjden räknas ur bredden (cqw) så att inget hoppar när JS tar över.
+   ========================================================= */
+.archive .wrap { container-type: inline-size; }
+.archive-toggle { display: none; }
+@media (min-width: 721px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .archive { --row: calc((100cqw - 64px) / 3 * 227 / 385); --win: calc(var(--row) * 3 + 68px); --fade: 40px; }
+  /* Fönstret = 9 bilder + toningszoner (--fade) ovanför och under, så att alla nio syns helt från start.
+     Negativa marginaler håller bilderna på samma plats i sidan. */
+  .js .archive-grid:not(.archive-loop) { height: calc(var(--win) + 2 * var(--fade)); padding-top: var(--fade); margin-top: calc(40px - var(--fade)); margin-bottom: calc(-1 * var(--fade)); overflow: hidden; }   /* reserverar fönstret innan loopen byggs */
+  .js .archive.is-looping .archive-grid:not(.archive-loop) { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .archive-loop { height: calc(var(--win) + 2 * var(--fade)); margin-top: calc(40px - var(--fade)); margin-bottom: calc(-1 * var(--fade)); overflow: hidden; align-items: start; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+  .archive-loop__col { padding-top: var(--fade); }
+  .archive-loop__col { opacity: 0; transition: opacity .6s var(--ease-out); transition-delay: calc(var(--c, 0) * 120ms); }
+  .archive-loop.is-visible .archive-loop__col { opacity: 1; }
+  .archive-loop__track { display: flex; flex-direction: column; gap: 34px; padding-bottom: 34px; animation: archive-loop var(--t, 60s) linear 1.5s infinite; will-change: transform; }
+  .archive-loop:not(.is-visible) .archive-loop__track { animation-play-state: paused; }   /* startar först när fönstret syns, efter 1,5 s stillastående */
+  .archive-loop__col:nth-child(2) .archive-loop__track { animation-direction: reverse; }   /* rör sig nedåt */
+  .archive-loop:hover .archive-loop__track, .archive-loop.is-paused .archive-loop__track { animation-play-state: paused; }
+  .archive.is-looping .archive-toggle { display: inline-block; margin-top: 10px; color: var(--wine); cursor: pointer; }
+  .archive-toggle:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+  .js [data-reveal="loop"] { opacity: 1; transform: none; }
+}
+@keyframes archive-loop { to { transform: translate3d(0, -50%, 0); } }
+
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes mask-up { from { clip-path: inset(0 0 100% 0); transform: translate3d(0, 100%, 0); } to { clip-path: inset(0); transform: none; } }
 @keyframes cursor { 0%, 12% { opacity: 1; } 12.01%, 24% { opacity: 0; } 24.01%, 36% { opacity: 1; } 36.01%, 48% { opacity: 0; } 48.01%, 60% { opacity: 1; } 100% { opacity: 0; } }
@@ -661,7 +687,7 @@ html.js.no-intro .intro *, html.js.no-intro .intro *::after { animation: none; }
   .archive, .how { padding-top: 200px; }
   .archive .rule { margin-top: 24px; }
   .archive-grid { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
-  .archive-grid li:nth-child(9) { display: none; }
+  .archive-grid li:last-child:nth-child(2n+1) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 12px) / 2); }   /* ensam sista bild centreras */
   .quote .glow, .ai .glow { min-height: 270px; }
   .quote__text { gap: 16px; padding-block: 40px 56px; }
   .quote blockquote p { font-size: 24px; }
