@@ -142,12 +142,12 @@ em { font-style: italic; }
 .carousel__track { display: flex; gap: 40px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-left: max(var(--gutter), (100vw - var(--content)) / 2); scrollbar-width: none; padding-right: var(--gutter); }
 .carousel__track::-webkit-scrollbar { display: none; }
 .carousel__track > li { flex: 0 0 auto; width: 590px; scroll-snap-align: start; }
-.carousel__btn { position: absolute; top: 168px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--wine); background: var(--cream); border: 1px solid rgb(121 13 22 / .22); box-shadow: 0 4px 14px rgb(31 26 23 / .08); opacity: 0; transform: scale(.9); transition: opacity .35s var(--ease-out), transform .35s var(--ease-out), border-color .3s, background-color .3s; }
+.carousel__btn { position: absolute; top: 168px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--wine); background: rgb(255 254 241 / .55); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); border: 0; box-shadow: 0 4px 16px rgb(31 26 23 / .10), inset 0 0 0 1px rgb(255 255 255 / .45); opacity: 0; transform: scale(.9); transition: opacity .35s var(--ease-out), transform .35s var(--ease-out), border-color .3s, background-color .3s; }
 .carousel__btn img { display: none; }
 /* diskret pil ritad med mask i stället för den stora röda cirkeln */
 .carousel__btn::before { content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center / contain no-repeat; }
 .carousel__btn--prev::before { transform: scaleX(-1); }
-.carousel__btn:hover { background: var(--cream); border-color: rgb(121 13 22 / .5); }
+.carousel__btn:hover { background: rgb(255 254 241 / .8); }
 .carousel__btn:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
 .carousel__btn--prev { left: calc(max(var(--gutter), (100% - var(--content)) / 2) - 22px); }
 .carousel__btn--next { left: calc(max(var(--gutter), (100% - var(--content)) / 2) + 1198px); }
