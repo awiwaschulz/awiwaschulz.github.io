@@ -485,6 +485,8 @@ em { font-style: italic; }
   .archive-loop:hover .archive-loop__track, .archive-loop.is-paused .archive-loop__track { animation-play-state: paused; }
   .archive.is-looping .archive-toggle { display: inline-block; margin-top: 10px; color: var(--wine); cursor: pointer; }
   .archive-toggle:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+  .archive-toggle::after { content: ""; display: inline-block; vertical-align: -1px; margin-left: 6px; width: 7px; height: 9px; box-sizing: border-box; border-inline: 2px solid currentColor; }   /* paus: två streck */
+  .archive-toggle[aria-pressed="true"]::after { width: 0; height: 0; border: 0; border-left: 7px solid currentColor; border-block: 4.5px solid transparent; }   /* play: triangel */
   .js [data-reveal="loop"] { opacity: 1; transform: none; }
 }
 @media (max-width: 720px) and (prefers-reduced-motion: no-preference) {

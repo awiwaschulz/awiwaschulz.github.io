@@ -109,7 +109,7 @@
       loop.classList.toggle('is-paused', userPaused || offscreen || focused || document.hidden);
       toggle.setAttribute('aria-pressed', String(userPaused));
       toggle.setAttribute('aria-label', userPaused ? 'Play archive animation' : 'Pause archive animation');
-      toggle.textContent = userPaused ? 'Play ▶' : 'Pause ⏸';
+      toggle.textContent = userPaused ? 'Play' : 'Pause';   /* ikonen ritas i CSS (inga emoji) */
     };
     const build = () => {
       loop = document.createElement('div');
