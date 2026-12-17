@@ -341,6 +341,7 @@ em { font-style: italic; }
 .media-frame { border-radius: 2px; overflow: hidden; }
 .media-frame img { width: 100%; }
 .caption-label { font-size: 16px; font-weight: 500; line-height: 1.3; margin-bottom: 16px; }
+.caption-text { max-width: 640px; margin: -6px 0 16px; font-size: 16px; line-height: 1.55; color: var(--ink-75); }  /* kort brödtext under en bildrubrik; samma avstånd till bilden som rubriken */
 
 .section--outcome { padding-block: 88px 96px; }
 .outcome h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 2.78vw, 40px); line-height: 1.2; max-width: 900px; }
