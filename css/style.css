@@ -139,13 +139,18 @@ em { font-style: italic; }
 .work .section-head, .work .rule { width: min(100% - 2 * var(--gutter), var(--content)); margin-inline: auto; }
 .work .rule { margin-top: 56px; }
 .carousel { position: relative; margin-top: 56px; padding-left: max(var(--gutter), (100% - var(--content)) / 2); }
-.carousel__track { display: flex; gap: 40px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-y: none; touch-action: pan-x pan-y; scroll-snap-type: x mandatory; scroll-padding-left: max(var(--gutter), (100vw - var(--content)) / 2); scrollbar-width: none; padding-right: var(--gutter); overscroll-behavior-x: contain; }
+.carousel__track { display: flex; gap: 40px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-left: max(var(--gutter), (100vw - var(--content)) / 2); scrollbar-width: none; padding-right: var(--gutter); overscroll-behavior-x: contain; }
 .carousel__track::-webkit-scrollbar { display: none; }
 .carousel__track > li { flex: 0 0 auto; width: 590px; scroll-snap-align: start; }
-.carousel__btn { position: absolute; top: 162px; z-index: 2; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; opacity: 0; transform: scale(.9); transition: opacity .35s var(--ease-out), transform .35s var(--ease-out); }
-.carousel__btn img { width: 88px; height: 88px; max-width: none; margin: 6px 0 0; pointer-events: none; }
-.carousel__btn--prev { left: calc(max(var(--gutter), (100% - var(--content)) / 2) - 28px); }
-.carousel__btn--next { left: calc(max(var(--gutter), (100% - var(--content)) / 2) + 1192px); }
+.carousel__btn { position: absolute; top: 168px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--wine); background: rgb(255 254 241 / .92); border: 1px solid rgb(121 13 22 / .22); box-shadow: 0 4px 14px rgb(31 26 23 / .08); opacity: 0; transform: scale(.9); transition: opacity .35s var(--ease-out), transform .35s var(--ease-out), border-color .3s, background-color .3s; }
+.carousel__btn img { display: none; }
+/* diskret pil ritad med mask i stället för den stora röda cirkeln */
+.carousel__btn::before { content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.carousel__btn--prev::before { transform: scaleX(-1); }
+.carousel__btn:hover { background: var(--cream); border-color: rgb(121 13 22 / .5); }
+.carousel__btn:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+.carousel__btn--prev { left: calc(max(var(--gutter), (100% - var(--content)) / 2) - 22px); }
+.carousel__btn--next { left: calc(max(var(--gutter), (100% - var(--content)) / 2) + 1198px); }
 .carousel:hover .carousel__btn, .carousel:focus-within .carousel__btn { opacity: 1; transform: none; }
 .carousel__btn[disabled] { opacity: 0 !important; pointer-events: none; }
 .carousel__dots { display: none; }
@@ -191,7 +196,7 @@ em { font-style: italic; }
    Archive
    ========================================================= */
 .archive { padding-block: 320px 120px; }
-.archive .rule { margin-top: 40px; }
+.archive .archive-grid { margin-top: 81px; }   /* ingen linje i Archive; samma avstånd som linje + rutnät hade */
 .archive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 32px; margin-top: 40px; }
 .archive-grid figure { position: relative; }
 .archive-grid__img { aspect-ratio: 385 / 227; border-radius: 2px; overflow: hidden; background: var(--beige); }
@@ -472,11 +477,11 @@ em { font-style: italic; }
 .archive .wrap { container-type: inline-size; }
 .archive-toggle { display: none; }
 @media (min-width: 721px) and (hover: hover) and (prefers-reduced-motion: no-preference), (max-width: 720px) and (prefers-reduced-motion: no-preference) {
-  .archive { --cols: 3; --gx: 32px; --gy: 34px; --mt: 40px; --fade: 40px; --rows: 3; --row: calc((100cqw - (var(--cols) - 1) * var(--gx)) / var(--cols) * 227 / 385); --win: calc(var(--row) * var(--rows) + (var(--rows) - 1) * var(--gy)); }
+  .archive { --cols: 3; --gx: 32px; --gy: 34px; --mt: 81px; --fade: 40px; --rows: 3; --row: calc((100cqw - (var(--cols) - 1) * var(--gx)) / var(--cols) * 227 / 385); --win: calc(var(--row) * var(--rows) + (var(--rows) - 1) * var(--gy)); }
   /* reserverar fönstret innan loopen byggs; negativa marginaler håller bilderna på samma plats i sidan */
   .js .archive-grid:not(.archive-loop) { height: calc(var(--win) + 2 * var(--fade)); padding-top: var(--fade); margin-top: calc(var(--mt) - var(--fade)); margin-bottom: calc(-1 * var(--fade)); overflow: hidden; }
   .js .archive.is-looping .archive-grid:not(.archive-loop) { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .archive-loop { height: calc(var(--win) + 2 * var(--fade)); margin-top: calc(var(--mt) - var(--fade)); margin-bottom: calc(-1 * var(--fade)); overflow: hidden; align-items: start; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+  .archive .archive-loop { height: calc(var(--win) + 2 * var(--fade)); margin-top: calc(var(--mt) - var(--fade)); margin-bottom: calc(-1 * var(--fade)); overflow: hidden; align-items: start; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
   .archive-loop__col { padding-top: var(--fade); opacity: 0; transition: opacity .6s var(--ease-out); transition-delay: calc(var(--c, 0) * 120ms); }
   .archive-loop.is-visible .archive-loop__col { opacity: 1; }
   .archive-loop__track { display: flex; flex-direction: column; gap: var(--gy); padding-bottom: var(--gy); animation: archive-loop var(--t, 60s) linear 1.5s infinite; will-change: transform; }
@@ -490,7 +495,7 @@ em { font-style: italic; }
   .js [data-reveal="loop"] { opacity: 1; transform: none; }
 }
 @media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
-  .archive { --cols: 2; --rows: 4; --gx: 12px; --gy: 12px; --mt: 24px; --fade: 24px; }   /* 8 bilder åt gången */
+  .archive { --cols: 2; --rows: 4; --gx: 12px; --gy: 12px; --mt: 49px; --fade: 24px; }   /* 8 bilder åt gången */
   /* paus-knappen måste synas även på mobil, där övrig metatext är dold */
   .archive.is-looping .section-head__meta { display: flex; }
   .archive.is-looping .section-head__meta span { display: none; }
@@ -564,7 +569,7 @@ html.js.no-intro .intro *, html.js.no-intro .intro *::after { animation: none; }
    Responsive
    ========================================================= */
 @media (max-width: 1240px) {
-  .carousel__btn--next { left: auto; right: calc(var(--gutter) - 28px); }
+  .carousel__btn--next { left: auto; right: calc(var(--gutter) - 22px); }
   .photo-stack { width: 46%; height: auto; aspect-ratio: 605 / 676; right: 0; }
   .photo-stack__portrait { width: 69.4%; height: 88.8%; }
   .photo-stack__laptop { width: 43%; height: 47.3%; top: 52.7%; }
@@ -697,7 +702,7 @@ html.js.no-intro .intro *, html.js.no-intro .intro *::after { animation: none; }
   .about-copy .prose { font-size: 15px; gap: 22px; }
   .photo-stack { width: 100%; margin: 40px 0 -160px; }
   .archive, .how { padding-top: 200px; }
-  .archive .rule { margin-top: 24px; }
+  .archive .archive-grid { margin-top: 49px; }
   .archive-grid { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
   /* Mobil: 14 bilder (06 döljs) i en egen ordning där ljust och mörkt växlar */
   .archive-grid li { order: var(--m, 99); }
