@@ -18,6 +18,71 @@
     });
   }
 
+  /* Hero: mono-texterna "skrivs fram" med slumpade tecken (bara när introt körs).
+     Skärmläsare får den riktiga texten; den animerade kopian är aria-hidden. */
+  const root = document.documentElement;
+  const intro = !reduce && !root.classList.contains('no-intro');
+  const GLYPHS = '01/_<>*#';
+  const scramble = (el, delay) => {
+    const text = el.textContent.trim();
+    if (!text || !el.getClientRects().length) return;
+    const real = document.createElement('span');
+    real.className = 'visually-hidden';
+    real.textContent = text;
+    const fake = document.createElement('span');
+    fake.className = 'scramble';
+    fake.setAttribute('aria-hidden', 'true');
+    fake.textContent = text;
+    el.replaceChildren(real, fake);
+    fake.style.width = fake.getBoundingClientRect().width + 'px';   /* lås bredden */
+    const chars = [...text];
+    const fixed = (c) => c === ' ' || c === '—' || c === '·';
+    const dur = 700;
+    let start = 0, last = 0;
+    const tick = (now) => {
+      if (!start) start = now + delay;
+      if (now < start) return requestAnimationFrame(tick);
+      if (now - last > 45 || now - start >= dur) {
+        last = now;
+        const landed = Math.floor(((now - start) / dur) * chars.length);
+        fake.textContent = chars.map((c, i) => (i < landed || fixed(c)) ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join('');
+      }
+      if (now - start < dur) requestAnimationFrame(tick);
+      else { fake.textContent = text; fake.style.width = ''; }
+    };
+    requestAnimationFrame(tick);
+    setTimeout(() => { start = -Infinity; fake.textContent = text; fake.style.width = ''; }, delay + dur + 600);   /* säkerhetsnät om rAF pausas (t.ex. bakgrundsflik) */
+  };
+  if (intro) {
+    document.querySelectorAll('.intro .topbar__index').forEach((el) => scramble(el, 100));
+    document.querySelectorAll('.intro .hero__kicker').forEach((el) => scramble(el, 350));
+  }
+
+  /* Live-klocka i toppbaren på startsidan (Stockholmstid, uppdateras varje minut) */
+  const index = document.body.hasAttribute('data-clock') && document.querySelector('.topbar__index');
+  if (index && 'Intl' in window) {
+    const clock = document.createElement('span');
+    clock.className = 'topbar__clock';
+    const fmt = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm', hour: '2-digit', minute: '2-digit' });
+    const set = () => { clock.textContent = ' · Sthlm ' + fmt.format(new Date()); };
+    set();
+    index.append(clock);
+    setTimeout(() => { set(); setInterval(set, 60000); }, 60000 - (Date.now() % 60000) + 50);
+  }
+
+  /* Archive: diagonal kaskad, --d = rad + kolumn utifrån det faktiska antalet kolumner */
+  const archive = document.querySelector('.archive-grid');
+  if (archive) {
+    const cascade = () => {
+      const cols = getComputedStyle(archive).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+      [...archive.children].filter((el) => el.getClientRects().length).forEach((el, n) => {
+        if (!el.classList.contains('is-visible')) el.style.setProperty('--d', Math.floor(n / cols) + (n % cols));
+      });
+    };
+    cascade();
+    addEventListener('resize', cascade, { passive: true });
+  }
+
   /* Räkna upp siffror (data-count) med samma ease-out som resten av sajten */
   const countUp = (el) => {
     const to = parseFloat(el.dataset.count);

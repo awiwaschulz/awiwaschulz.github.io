@@ -156,6 +156,9 @@ em { font-style: italic; }
 .case-card:hover .case-card__media picture, .case-card:focus-visible .case-card__media picture { transform: scale(1.04); }
 .case-card__media--product picture { width: 480px; }
 .case-card__media--squid picture { width: 512px; }
+/* Optisk centrering: bilderna har mer luft under innehållet (skugga) än över */
+.case-card__media--product picture { translate: 0 2%; }
+.case-card__media--squid picture { translate: 0 .9%; }
 .case-card__media--brand picture { width: 490px; border-radius: 4px; overflow: hidden; box-shadow: 0 10px 24px rgb(31 26 23 / .12); }
 .case-card__body { display: grid; gap: 10px; padding-top: 4px; }
 .case-card__title { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 20px; font-weight: 500; line-height: 1.3; }
@@ -190,10 +193,13 @@ em { font-style: italic; }
 .archive { padding-block: 320px 120px; }
 .archive .rule { margin-top: 40px; }
 .archive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 32px; margin-top: 40px; }
-.archive-grid li { aspect-ratio: 385 / 227; border-radius: 2px; overflow: hidden; background: var(--beige); }
+.archive-grid figure { position: relative; }
+.archive-grid__img { aspect-ratio: 385 / 227; border-radius: 2px; overflow: hidden; background: var(--beige); }
 .archive-grid picture { height: 100%; }
 .archive-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
-.archive-grid li:hover img { transform: scale(1.04); }
+.archive-grid figure:hover img { transform: scale(1.04); }
+/* Etikett: statiskt under bilden (touch, reduced motion); över bildens nederkant vid hover på dator */
+.archive-grid figcaption { margin-top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; line-height: normal; text-transform: uppercase; color: var(--ink-70); }
 
 /* =========================================================
    Gradient panels (quote + AI)
@@ -277,7 +283,7 @@ em { font-style: italic; }
 .beyond { padding-block: 64px 128px; }
 .collage { position: relative; aspect-ratio: 1220 / 1039; container-type: inline-size; }
 .collage__quote { position: absolute; left: 0; top: 0; padding-left: 22px; border-left: 2px solid var(--red); width: 36.2%; font-family: var(--serif); font-size: max(15px, 2.13cqi); line-height: 1.4; min-height: 108px; }
-.polaroid { position: absolute; background: #fff; padding: 6px; box-shadow: 0 8px 20px rgb(0 0 0 / .1); transition: transform .6s var(--ease-out); }
+.polaroid { position: absolute; background: #fff; padding: 6px; box-shadow: 0 8px 20px rgb(0 0 0 / .1); transition: translate .3s var(--ease-out); }
 .polaroid picture { width: 100%; height: 100%; }
 .polaroid img { width: 100%; height: 100%; object-fit: cover; }
 .polaroid--cats { left: .33%; top: 16.75%; width: 60%; height: 48.06%; }
@@ -423,7 +429,7 @@ em { font-style: italic; }
   .js .numbered .is-visible .num { opacity: 1; transform: none; }
 
   /* Polaroider: roterar in till sin vinkel (rotate-egenskapen ligger kvar orörd) */
-  .js .polaroid[data-reveal] { transform: rotate(var(--tilt, 6deg)) scale(.97); }
+  .js .polaroid[data-reveal] { transform: rotate(var(--tilt, 6deg)) scale(.97); transition-property: opacity, transform, translate; transition-duration: .6s, .6s, .3s; transition-delay: calc(var(--d, 0) * 120ms), calc(var(--d, 0) * 120ms), 0s; }
   .js .polaroid[data-reveal].is-visible { transform: none; }
   .polaroid--lake, .polaroid--yoga { --tilt: -6deg; }
 
@@ -437,18 +443,46 @@ em { font-style: italic; }
   .diagram figure + figure { --o: 3; }
   .js .diagram .is-visible .dbox--accent::after { animation: accent 1.2s calc((5 + var(--o, 0)) * 140ms + 520ms) var(--ease-out) both; }
 
+  /* Hero (bara när introt körs): fokuslistan glider upp bakom en mask, markören blinkar tre gånger */
+  .js .intro .focus-list li { animation: mask-up .6s calc(.5s + var(--i, 0) * 90ms) var(--ease-out) both; }
+  .js:not(.no-intro) .intro .hero__cursor { display: inline; animation: cursor 2.4s 1.1s linear both; }
+  .js:not(.no-intro) .intro .topbar__clock { animation: fade .6s 1s var(--ease-out) both; }
+
+  /* Archive: diagonal kaskad (--d räknas i JS) */
+  .js .archive-grid figure[data-reveal] { transform: translate3d(0, 16px, 0); }
+  .js .archive-grid figure[data-reveal].is-visible { transform: none; }
+
   /* Byte mellan sidor: kort crossfade, case-bilden morphar från kortet till heron */
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; animation-timing-function: var(--ease-out); }
-  ::view-transition-group(*) { animation-duration: .6s; animation-timing-function: var(--ease-out); }
+  ::view-transition-group(aourly-product), ::view-transition-group(squid-factor), ::view-transition-group(aourly-brand) { animation-duration: .5s; animation-timing-function: var(--ease-out); overflow: clip; border-radius: 6px; }
+  /* Kort och hero har olika format: fyll ramen i stället för att sträcka, låt kortbilden släppa snabbt */
+  ::view-transition-old(aourly-product), ::view-transition-old(squid-factor), ::view-transition-old(aourly-brand),
+  ::view-transition-new(aourly-product), ::view-transition-new(squid-factor), ::view-transition-new(aourly-brand) { height: 100%; object-fit: cover; }
+  ::view-transition-old(aourly-product), ::view-transition-old(squid-factor), ::view-transition-old(aourly-brand) { animation: vt-out .25s var(--ease-out) both; }
+  ::view-transition-new(aourly-product), ::view-transition-new(squid-factor), ::view-transition-new(aourly-brand) { animation: fade .3s var(--ease-out) both; }
 }
 .dbox--accent { position: relative; }
 .dbox--accent::after { content: ""; position: absolute; inset: -5px; border: 1.5px solid var(--wine); border-radius: 4px; opacity: 0; pointer-events: none; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes mask-up { from { clip-path: inset(0 0 100% 0); transform: translate3d(0, 100%, 0); } to { clip-path: inset(0); transform: none; } }
+@keyframes cursor { 0%, 12% { opacity: 1; } 12.01%, 24% { opacity: 0; } 24.01%, 36% { opacity: 1; } 36.01%, 48% { opacity: 0; } 48.01%, 60% { opacity: 1; } 100% { opacity: 0; } }
+.hero__cursor { display: none; margin-left: .15em; color: inherit; }
+.topbar__clock { white-space: nowrap; }
+.scramble { display: inline-block; white-space: pre; }
+
+/* Archive-etiketten över bilden vid hover (dator med rörelse) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .archive-grid figure { overflow: hidden; border-radius: 2px; }
+  .archive-grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 36px 16px 14px; color: var(--cream); background: linear-gradient(to bottom, rgb(31 26 23 / 0), rgb(31 26 23 / .62)); transform: translate3d(0, 100%, 0); transition: transform .4s var(--ease-out); pointer-events: none; }
+  .archive-grid figure:hover figcaption { transform: none; }
+}
+
 @keyframes accent { 0% { opacity: 0; transform: scale(.97); } 35% { opacity: .7; transform: none; } 100% { opacity: 0; transform: scale(1.02); } }
 
 /* Polaroider: lätt lyft och djupare skugga vid hover (skuggan tonas via opacity) */
 .polaroid::after { content: ""; position: absolute; inset: 0; box-shadow: 0 18px 36px rgb(0 0 0 / .16); opacity: 0; transition: opacity .3s var(--ease-out); pointer-events: none; }
-.collage .polaroid:hover, .js .collage .polaroid[data-reveal].is-visible:hover { transform: translate3d(0, -4px, 0); transition: transform .3s var(--ease-out), opacity .6s var(--ease-out); transition-delay: 0s; }
+.collage .polaroid:hover { translate: 0 -4px; }   /* translate är en egen egenskap: hover går direkt åt båda hållen, reveal-delayn rör bara opacity/transform */
 .collage .polaroid:hover::after { opacity: 1; }
 
 @keyframes rise { from { opacity: 0; transform: translate3d(0, 28px, 0); } to { opacity: 1; transform: none; } }
@@ -484,7 +518,8 @@ html.js.no-intro .intro *, html.js.no-intro .intro *::after { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-  .case-card:hover .case-card__media picture, .archive-grid li:hover img, .collage .polaroid:hover, .js .collage .polaroid[data-reveal].is-visible:hover, .media-loop__toggle:hover { transform: none; }
+  .case-card:hover .case-card__media picture, .archive-grid figure:hover img, .media-loop__toggle:hover { transform: none; }
+  .collage .polaroid:hover { translate: none; }
 }
 
 /* =========================================================
@@ -626,7 +661,7 @@ html.js.no-intro .intro *, html.js.no-intro .intro *::after { animation: none; }
   .archive, .how { padding-top: 200px; }
   .archive .rule { margin-top: 24px; }
   .archive-grid { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
-  .archive-grid li:nth-child(9) { display: none; }
+  .archive-grid figure:nth-child(9) { display: none; }
   .quote .glow, .ai .glow { min-height: 270px; }
   .quote__text { gap: 16px; padding-block: 40px 56px; }
   .quote blockquote p { font-size: 24px; }
