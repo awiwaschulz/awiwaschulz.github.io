@@ -139,7 +139,7 @@ em { font-style: italic; }
 .work .section-head, .work .rule { width: min(100% - 2 * var(--gutter), var(--content)); margin-inline: auto; }
 .work .rule { margin-top: 56px; }
 .carousel { position: relative; margin-top: 56px; padding-left: max(var(--gutter), (100% - var(--content)) / 2); }
-.carousel__track { display: flex; gap: 40px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: max(var(--gutter), (100vw - var(--content)) / 2); scrollbar-width: none; padding-right: var(--gutter); overscroll-behavior-x: contain; }
+.carousel__track { display: flex; gap: 40px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-y: none; touch-action: pan-x pan-y; scroll-snap-type: x mandatory; scroll-padding-left: max(var(--gutter), (100vw - var(--content)) / 2); scrollbar-width: none; padding-right: var(--gutter); overscroll-behavior-x: contain; }
 .carousel__track::-webkit-scrollbar { display: none; }
 .carousel__track > li { flex: 0 0 auto; width: 590px; scroll-snap-align: start; }
 .carousel__btn { position: absolute; top: 162px; z-index: 2; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; opacity: 0; transform: scale(.9); transition: opacity .35s var(--ease-out), transform .35s var(--ease-out); }
@@ -681,7 +681,7 @@ html.js.no-intro .intro *, html.js.no-intro .intro *::after { animation: none; }
   .work { padding-block: 48px 56px; }
   .work .rule { margin-top: 24px; }
   .carousel { margin-top: 24px; }
-  .carousel__track { gap: 16px; }
+  .carousel__track { gap: 24px; }
   .carousel__track > li { width: min(80vw, 316px); }
   .case-card__media { aspect-ratio: 316 / 236; }
   .case-card__media--product picture { width: 87% !important; }
