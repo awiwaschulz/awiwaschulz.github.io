@@ -622,13 +622,13 @@ html.js.no-intro .intro *, html.js.no-intro .intro *::after { animation: none; }
   .topbar { grid-template-columns: 1fr auto; padding-bottom: 16px; border-bottom-color: rgb(131 0 0 / .25); }
   .logo { font-family: var(--serif); font-weight: 400; font-size: 22px; color: var(--red); }
   .topbar__index { display: none; }
-  .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; }
-  .menu-toggle span { display: block; width: 24px; height: 1.5px; background: var(--red); border-radius: 1px; transition: transform .35s var(--ease-out); }
-  .menu-toggle span + span { margin-top: -14px; }
-  .menu-toggle span:first-child { transform: translateY(-4.5px); }
-  .menu-toggle span:last-child { transform: translateY(4.5px); }
-  .menu-toggle[aria-expanded="true"] span:first-child { transform: rotate(45deg); }
-  .menu-toggle[aria-expanded="true"] span:last-child { transform: rotate(-45deg); }
+  .menu-toggle { display: block; position: relative; width: 44px; height: 44px; margin-right: -8px; }
+  /* båda strecken ligger i exakt mitten och flyttas bara med transform (samma funktionslista = mjuk övergång till kryss) */
+  .menu-toggle span { position: absolute; left: 50%; top: 50%; width: 24px; height: 1.5px; margin: -.75px 0 0 -12px; background: var(--red); border-radius: 1px; transition: transform .35s var(--ease-out); }
+  .menu-toggle span:first-child { transform: translateY(-3px) rotate(0deg); }
+  .menu-toggle span:last-child { transform: translateY(3px) rotate(0deg); }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(0) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(0) rotate(-45deg); }
   .nav { grid-column: 1 / -1; justify-self: stretch; display: none; }
   .nav.is-open { display: block; animation: fade .3s var(--ease-out); }
   .nav ul { flex-direction: column; gap: 4px; padding-top: 12px; }
