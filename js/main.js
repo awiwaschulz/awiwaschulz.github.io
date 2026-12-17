@@ -53,9 +53,20 @@
     requestAnimationFrame(tick);
     setTimeout(() => { start = -Infinity; fake.textContent = text; fake.style.width = ''; }, delay + dur + 600);   /* säkerhetsnät om rAF pausas (t.ex. bakgrundsflik) */
   };
-  if (intro) {
+  /* Startsidan/About: bara när introt körs. Case-sidorna: vid varje sidladdning. */
+  const isCase = !!document.querySelector('.case-hero');
+  const runScramble = () => {
     document.querySelectorAll('.intro .topbar__index').forEach((el) => scramble(el, 100));
     document.querySelectorAll('.intro .hero__kicker').forEach((el) => scramble(el, 350));
+  };
+  if (!reduce && isCase) {
+    /* Kommer man via en sidövergång: vänta tills den är klar, annars starta direkt */
+    let started = false;
+    const go = () => { if (!started) { started = true; runScramble(); } };
+    addEventListener('pagereveal', (e) => { if (e.viewTransition) e.viewTransition.finished.then(go, go); else go(); }, { once: true });
+    setTimeout(go, 'onpagereveal' in window ? 700 : 0);   /* reserv om pagereveal redan har passerat */
+  } else if (intro) {
+    runScramble();
   }
 
   /* Live-klocka i toppbaren på startsidan (Stockholmstid, uppdateras varje minut) */

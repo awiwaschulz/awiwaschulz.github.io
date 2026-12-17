@@ -449,8 +449,8 @@ em { font-style: italic; }
   .js:not(.no-intro) .intro .topbar__clock { animation: fade .6s 1s var(--ease-out) both; }
 
   /* Archive: diagonal kaskad (--d räknas i JS) */
-  .js .archive-grid figure[data-reveal] { transform: translate3d(0, 16px, 0); }
-  .js .archive-grid figure[data-reveal].is-visible { transform: none; }
+  .js .archive-grid li[data-reveal] { transform: translate3d(0, 16px, 0); }
+  .js .archive-grid li[data-reveal].is-visible { transform: none; }
 
   /* Byte mellan sidor: kort crossfade, case-bilden morphar från kortet till heron */
   @view-transition { navigation: auto; }
@@ -661,7 +661,7 @@ html.js.no-intro .intro *, html.js.no-intro .intro *::after { animation: none; }
   .archive, .how { padding-top: 200px; }
   .archive .rule { margin-top: 24px; }
   .archive-grid { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
-  .archive-grid figure:nth-child(9) { display: none; }
+  .archive-grid li:nth-child(9) { display: none; }
   .quote .glow, .ai .glow { min-height: 270px; }
   .quote__text { gap: 16px; padding-block: 40px 56px; }
   .quote blockquote p { font-size: 24px; }
