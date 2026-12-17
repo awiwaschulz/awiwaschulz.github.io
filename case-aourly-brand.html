@@ -32,7 +32,7 @@
 <link rel="preload" href="fonts/playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function (d) { d.classList.add('js'); try { if (sessionStorage.getItem('intro-seen')) d.classList.add('no-intro'); else sessionStorage.setItem('intro-seen', '1'); } catch (e) {} })(document.documentElement)</script>
 <script src="js/main.js" defer></script>
 
 </head>
@@ -66,7 +66,7 @@
       <div><dt>Team</dt><dd>CEO, Marketing</dd></div>
       <div><dt>Timeline</dt><dd>May 2026 – Present</dd></div>
     </dl>
-    <div class="showcase showcase--crop"><picture><source type="image/avif" srcset="img/aourly-brand/hero-640.avif 640w, img/aourly-brand/hero-1220.avif 1220w, img/aourly-brand/hero-2440.avif 2440w" sizes="(max-width: 1340px) calc(100vw - 40px), 1220px"><img src="img/aourly-brand/hero-1220.jpg" srcset="img/aourly-brand/hero-640.jpg 640w, img/aourly-brand/hero-1220.jpg 1220w, img/aourly-brand/hero-2440.jpg 2440w" sizes="(max-width: 1340px) calc(100vw - 40px), 1220px" width="640" height="366" alt="The Aourly website shown on a laptop and a phone, with the headline “The home of professional independence”." fetchpriority="high" decoding="async"></picture></div>
+    <div class="showcase showcase--crop" style="view-transition-name:aourly-brand"><picture><source type="image/avif" srcset="img/aourly-brand/hero-640.avif 640w, img/aourly-brand/hero-1220.avif 1220w, img/aourly-brand/hero-2440.avif 2440w" sizes="(max-width: 1340px) calc(100vw - 40px), 1220px"><img src="img/aourly-brand/hero-1220.jpg" srcset="img/aourly-brand/hero-640.jpg 640w, img/aourly-brand/hero-1220.jpg 1220w, img/aourly-brand/hero-2440.jpg 2440w" sizes="(max-width: 1340px) calc(100vw - 40px), 1220px" width="640" height="366" alt="The Aourly website shown on a laptop and a phone, with the headline “The home of professional independence”." fetchpriority="high" decoding="async"></picture></div>
   </div>
 </header>
 
@@ -76,10 +76,10 @@
       <div class="section-head" data-reveal><div class="section-head__title"><span class="section-head__num">(01)</span><h2 id="impact-title">Impact</h2></div></div>
       <div class="rule" data-reveal></div>
       <div class="grid-2 impact">
-        <div data-reveal><h3>Clearer product communication</h3><p>A more focused website and refined messaging that communicate Aourly’s functionality and value to independent consultants.</p></div>
+        <div data-reveal style="--d:0"><h3>Clearer product communication</h3><p>A more focused website and refined messaging that communicate Aourly’s functionality and value to independent consultants.</p></div>
         <div data-reveal style="--d:1"><h3>A stronger visual identity</h3><p>A refined visual language and brand guidelines that establish consistency across digital touchpoints.</p></div>
-        <div data-reveal><h3>Support for customer acquisition</h3><p>Dedicated landing pages and marketing assets designed to support advertising and customer acquisition.</p></div>
-        <div data-reveal style="--d:1"><h3>A consistent brand experience</h3><p>A cohesive visual presence across the website, social media, App Store and Google Play.</p></div>
+        <div data-reveal style="--d:2"><h3>Support for customer acquisition</h3><p>Dedicated landing pages and marketing assets designed to support advertising and customer acquisition.</p></div>
+        <div data-reveal style="--d:3"><h3>A consistent brand experience</h3><p>A cohesive visual presence across the website, social media, App Store and Google Play.</p></div>
       </div>
     </div>
   </section>
@@ -89,7 +89,7 @@
       <div class="section-head" data-reveal><div class="section-head__title"><span class="section-head__num">(02)</span><h2 id="overview-title">Overview</h2></div></div>
       <div class="rule" data-reveal></div>
       <div class="overview">
-        <div class="overview__context" data-reveal>
+        <div class="overview__context">
           <p>Aourly’s brand and digital presence evolved alongside the development of its product. As the sole designer, I took responsibility for refining the visual identity, redesigning the website and creating communication across multiple digital channels.</p>
           <p>My work involved translating complex product functionality into clear messaging, developing brand guidelines, using generative AI as part of the creative process for campaign imagery, and continuously refining the website in collaboration with the CEO and marketing team.</p>
         </div>
@@ -105,11 +105,11 @@
     <div class="wrap">
       <div class="section-head" data-reveal><div class="section-head__title"><span class="section-head__num">(03)</span><h2 id="web-title">Website design &amp; communication</h2></div></div>
       <div class="rule" data-reveal></div>
-      <div class="intro-row" data-reveal>
+      <div class="intro-row">
         <p>The website evolved through continuous iteration alongside the product. I refined its structure, messaging and visual presentation, and created product visuals that make Aourly’s functionality easy to understand.</p>
         <p>Home page · Product pages · About page · Campaign landing pages</p>
       </div>
-      <div class="media-frame media-frame--swipe" style="margin-top:48px" data-reveal><picture><source type="image/avif" srcset="img/aourly-brand/website-640.avif 640w, img/aourly-brand/website-1220.avif 1220w, img/aourly-brand/website-2440.avif 2440w, img/aourly-brand/website-3660.avif 3660w" sizes="(max-width: 720px) 849px, (max-width: 1340px) calc(100vw - 40px), 1220px"><img src="img/aourly-brand/website-1220.jpg" srcset="img/aourly-brand/website-640.jpg 640w, img/aourly-brand/website-1220.jpg 1220w, img/aourly-brand/website-2440.jpg 2440w, img/aourly-brand/website-3660.jpg 3660w" sizes="(max-width: 720px) 849px, (max-width: 1340px) calc(100vw - 40px), 1220px" width="640" height="240" alt="A selection of Aourly web pages: home page, product pages, about page and campaign landing pages." loading="lazy" decoding="async"></picture></div>
+      <div class="media-frame media-frame--swipe" style="margin-top:48px" data-reveal="image"><picture><source type="image/avif" srcset="img/aourly-brand/website-640.avif 640w, img/aourly-brand/website-1220.avif 1220w, img/aourly-brand/website-2440.avif 2440w, img/aourly-brand/website-3660.avif 3660w" sizes="(max-width: 720px) 849px, (max-width: 1340px) calc(100vw - 40px), 1220px"><img src="img/aourly-brand/website-1220.jpg" srcset="img/aourly-brand/website-640.jpg 640w, img/aourly-brand/website-1220.jpg 1220w, img/aourly-brand/website-2440.jpg 2440w, img/aourly-brand/website-3660.jpg 3660w" sizes="(max-width: 720px) 849px, (max-width: 1340px) calc(100vw - 40px), 1220px" width="640" height="240" alt="A selection of Aourly web pages: home page, product pages, about page and campaign landing pages." loading="lazy" decoding="async"></picture></div>
     </div>
   </section>
 
@@ -124,7 +124,7 @@
           <p>The guidelines define how typography, colour, graphic elements and imagery work together, providing a foundation for future brand development. The photographic direction also provided a framework for generating and refining AI-assisted imagery while maintaining a consistent brand expression. Colour combinations in the palette were checked for text contrast, so brand colours can be used for type and backgrounds without compromising legibility.</p>
         </div>
       </div>
-      <div class="media-frame media-frame--swipe" style="margin-top:48px" data-reveal><picture><source type="image/avif" srcset="img/aourly-brand/brand-guidelines-640.avif 640w, img/aourly-brand/brand-guidelines-1220.avif 1220w, img/aourly-brand/brand-guidelines-2440.avif 2440w" sizes="(max-width: 720px) 760px, (max-width: 1340px) calc(100vw - 40px), 1220px"><img src="img/aourly-brand/brand-guidelines-1220.jpg" srcset="img/aourly-brand/brand-guidelines-640.jpg 640w, img/aourly-brand/brand-guidelines-1220.jpg 1220w, img/aourly-brand/brand-guidelines-2440.jpg 2440w" sizes="(max-width: 720px) 760px, (max-width: 1340px) calc(100vw - 40px), 1220px" width="640" height="268" alt="Pages from the Aourly brand guidelines showing logo, colour palette, typography and graphic elements." loading="lazy" decoding="async"></picture></div>
+      <div class="media-frame media-frame--swipe" style="margin-top:48px" data-reveal="image"><picture><source type="image/avif" srcset="img/aourly-brand/brand-guidelines-640.avif 640w, img/aourly-brand/brand-guidelines-1220.avif 1220w, img/aourly-brand/brand-guidelines-2440.avif 2440w" sizes="(max-width: 720px) 760px, (max-width: 1340px) calc(100vw - 40px), 1220px"><img src="img/aourly-brand/brand-guidelines-1220.jpg" srcset="img/aourly-brand/brand-guidelines-640.jpg 640w, img/aourly-brand/brand-guidelines-1220.jpg 1220w, img/aourly-brand/brand-guidelines-2440.jpg 2440w" sizes="(max-width: 720px) 760px, (max-width: 1340px) calc(100vw - 40px), 1220px" width="640" height="268" alt="Pages from the Aourly brand guidelines showing logo, colour palette, typography and graphic elements." loading="lazy" decoding="async"></picture></div>
     </div>
   </section>
 
@@ -136,12 +136,12 @@
         <h3>Extending the brand <em>beyond the website.</em></h3>
         <div class="copy"><p>I translated Aourly’s visual identity into marketing assets, social media content and app store visuals. Working in collaboration with marketing, I created material for Meta and LinkedIn campaigns, alongside the visual presentation of the product on the App Store and Google Play.</p></div>
       </div>
-      <figure style="margin-top:56px" data-reveal>
+      <figure style="margin-top:56px" data-reveal="image">
         <figcaption class="caption-label">AI-assisted creative production</figcaption>
         <p class="caption-text">I used generative AI to create editorial-style lifestyle imagery for Aourly’s website and marketing campaigns. Through visual references and iterative prompting, I developed a consistent photographic direction, combining AI-generated imagery with product visuals, typography and graphic elements.</p>
         <div class="media-frame media-frame--swipe"><picture><source type="image/avif" srcset="img/aourly-brand/social-media-640.avif 640w, img/aourly-brand/social-media-1220.avif 1220w, img/aourly-brand/social-media-2440.avif 2440w, img/aourly-brand/social-media-3660.avif 3660w" sizes="(max-width: 720px) 930px, (max-width: 1340px) calc(100vw - 40px), 1220px"><img src="img/aourly-brand/social-media-1220.jpg" srcset="img/aourly-brand/social-media-640.jpg 640w, img/aourly-brand/social-media-1220.jpg 1220w, img/aourly-brand/social-media-2440.jpg 2440w, img/aourly-brand/social-media-3660.jpg 3660w" sizes="(max-width: 720px) 930px, (max-width: 1340px) calc(100vw - 40px), 1220px" width="640" height="220" alt="Aourly social media posts and ads for Meta and LinkedIn campaigns." loading="lazy" decoding="async"></picture></div>
       </figure>
-      <figure style="margin-top:56px" data-reveal>
+      <figure style="margin-top:56px" data-reveal="image">
         <figcaption class="caption-label">App Store &amp; Google Play</figcaption>
         <div class="media-frame media-frame--swipe media-frame--appstore"><picture><source type="image/avif" srcset="img/aourly-brand/app-store-640.avif 640w, img/aourly-brand/app-store-1220.avif 1220w, img/aourly-brand/app-store-2440.avif 2440w" sizes="(max-width: 720px) 730px, (max-width: 1340px) calc(100vw - 40px), 1220px"><img src="img/aourly-brand/app-store-1220.jpg" srcset="img/aourly-brand/app-store-640.jpg 640w, img/aourly-brand/app-store-1220.jpg 1220w, img/aourly-brand/app-store-2440.jpg 2440w" sizes="(max-width: 720px) 730px, (max-width: 1340px) calc(100vw - 40px), 1220px" width="640" height="280" alt="Aourly app store screenshots presenting key features of the app." loading="lazy" decoding="async"></picture></div>
       </figure>

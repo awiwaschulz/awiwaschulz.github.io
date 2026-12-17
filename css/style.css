@@ -280,7 +280,6 @@ em { font-style: italic; }
 .polaroid { position: absolute; background: #fff; padding: 6px; box-shadow: 0 8px 20px rgb(0 0 0 / .1); transition: transform .6s var(--ease-out); }
 .polaroid picture { width: 100%; height: 100%; }
 .polaroid img { width: 100%; height: 100%; object-fit: cover; }
-.polaroid:hover { transform: scale(1.02); }
 .polaroid--cats { left: .33%; top: 16.75%; width: 60%; height: 48.06%; }
 .polaroid--cats img { object-position: top; }
 .polaroid--yoga { left: 3.6%; top: 59.77%; width: 30.89%; height: 27.76%; rotate: -1deg; box-shadow: 0 6px 16px rgb(0 0 0 / .08); }
@@ -404,9 +403,53 @@ em { font-style: italic; }
 
 /* =========================================================
    Motion
+   Dolda startlägen gäller bara med JS och utan reduced motion,
+   så inget innehåll kan bli dolt om JS saknas.
    ========================================================= */
-.js [data-reveal] { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); transition-delay: calc(var(--d, 0) * 120ms); }
-.js [data-reveal].is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Standard: tona in + glid upp */
+  .js [data-reveal] { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); transition-delay: calc(var(--d, 0) * 120ms); }
+  .js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+  /* Bilder: tona in + lätt skala */
+  .js [data-reveal="image"] { transform: scale(.98); transition-duration: .6s, .8s; }
+
+  /* Sektionslinjer ritas från vänster */
+  .js .rule[data-reveal] { opacity: 1; transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease-out); }
+  .js .rule[data-reveal].is-visible { transform: none; }
+
+  /* Numrering (01., 02. …) kommer in strax efter sitt block */
+  .js [data-reveal] .numbered .num, .js .numbered [data-reveal] .num { opacity: 0; transform: translate3d(-8px, 0, 0); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); transition-delay: calc(var(--d, 0) * 120ms + 180ms); }
+  .js .numbered .is-visible .num { opacity: 1; transform: none; }
+
+  /* Polaroider: roterar in till sin vinkel (rotate-egenskapen ligger kvar orörd) */
+  .js .polaroid[data-reveal] { transform: rotate(var(--tilt, 6deg)) scale(.97); }
+  .js .polaroid[data-reveal].is-visible { transform: none; }
+  .polaroid--lake, .polaroid--yoga { --tilt: -6deg; }
+
+  /* Före/efter-diagrammet: rutor i läsordning, pilar ritas, entry point markeras sist */
+  .js .diagram figure[data-reveal] { transform: none; }
+  .js .diagram .dbox, .js .diagram .darrow { transition: opacity .5s var(--ease-out), transform .5s var(--ease-out), clip-path .5s var(--ease-out); transition-delay: calc((var(--i, 0) + var(--o, 0)) * 140ms + 120ms); }
+  .js .diagram .dbox { opacity: 0; transform: translate3d(0, 8px, 0); }
+  .js .diagram .darrow { clip-path: inset(0 100% 0 0); }
+  .js .diagram .is-visible .dbox { opacity: 1; transform: none; }
+  .js .diagram .is-visible .darrow { clip-path: inset(0); }
+  .diagram figure + figure { --o: 3; }
+  .js .diagram .is-visible .dbox--accent::after { animation: accent 1.2s calc((5 + var(--o, 0)) * 140ms + 520ms) var(--ease-out) both; }
+
+  /* Byte mellan sidor: kort crossfade, case-bilden morphar från kortet till heron */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; animation-timing-function: var(--ease-out); }
+  ::view-transition-group(*) { animation-duration: .6s; animation-timing-function: var(--ease-out); }
+}
+.dbox--accent { position: relative; }
+.dbox--accent::after { content: ""; position: absolute; inset: -5px; border: 1.5px solid var(--wine); border-radius: 4px; opacity: 0; pointer-events: none; }
+@keyframes accent { 0% { opacity: 0; transform: scale(.97); } 35% { opacity: .7; transform: none; } 100% { opacity: 0; transform: scale(1.02); } }
+
+/* Polaroider: lätt lyft och djupare skugga vid hover (skuggan tonas via opacity) */
+.polaroid::after { content: ""; position: absolute; inset: 0; box-shadow: 0 18px 36px rgb(0 0 0 / .16); opacity: 0; transition: opacity .3s var(--ease-out); pointer-events: none; }
+.collage .polaroid:hover, .js .collage .polaroid[data-reveal].is-visible:hover { transform: translate3d(0, -4px, 0); transition: transform .3s var(--ease-out), opacity .6s var(--ease-out); transition-delay: 0s; }
+.collage .polaroid:hover::after { opacity: 1; }
 
 @keyframes rise { from { opacity: 0; transform: translate3d(0, 28px, 0); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
@@ -419,13 +462,29 @@ em { font-style: italic; }
 .js .intro .hero__grid > :not(.hero__title) { animation: fade .8s .35s var(--ease-out) both; }
 .js .intro .hero__title > span { display: inline; animation: rise .9s .2s var(--ease-out) both; }
 .js .intro .hero__title > em { display: inline-block; animation: rise .9s .45s var(--ease-out) both; }
-.js .intro .meta, .js .intro .showcase { animation: rise .9s .6s var(--ease-out) both; }
+.js .intro .meta, .js .intro .showcase { animation: rise .9s .35s var(--ease-out) both; }
+/* Introt körs bara vid första sidladdningen i sessionen (se skriptet i <head>) */
+html.js.no-intro .intro *, html.js.no-intro .intro *::after { animation: none; }
+
+/* Positionsindikator under karusellen (dator; prickarna används på mindre skärmar) */
+.carousel__progress { display: none; }
+.js .carousel__progress { display: block; width: min(100% - 2 * var(--gutter), var(--content)); height: 1px; margin: 40px auto 0; background: var(--rule); overflow: hidden; }
+.carousel__progress span { display: block; height: 100%; background: var(--wine); transform: scaleX(0); transform-origin: left; }
+
+/* Prototyp-loopar: video med paus/play-knapp (WCAG 2.2.2) */
+.media-loop { position: relative; }
+.media-loop video { display: block; width: 100%; height: auto; }
+.media-loop__toggle { display: none; }
+.js .media-loop:not(.is-static) .media-loop__toggle { position: absolute; right: 16px; bottom: 16px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 254 241 / .92); box-shadow: 0 4px 14px rgb(0 0 0 / .14); color: var(--wine-dark); transition: transform .3s var(--ease-out); }
+.media-loop__toggle:hover { transform: scale(1.06); }
+.media-loop__toggle:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+.media-loop__toggle::before { content: ""; width: 10px; height: 12px; border-inline: 3px solid currentColor; box-sizing: border-box; }   /* paus */
+.media-loop__toggle[aria-pressed="true"]::before { width: 0; height: 0; border: 0; border-left: 11px solid currentColor; border-block: 7px solid transparent; margin-left: 3px; }   /* play */
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-  .js [data-reveal] { opacity: 1; transform: none; }
-  .case-card:hover .case-card__media picture, .archive-grid li:hover img, .polaroid:hover { transform: none; }
+  .case-card:hover .case-card__media picture, .archive-grid li:hover img, .collage .polaroid:hover, .js .collage .polaroid[data-reveal].is-visible:hover, .media-loop__toggle:hover { transform: none; }
 }
 
 /* =========================================================
@@ -454,6 +513,7 @@ em { font-style: italic; }
   .case-card__media--brand picture { width: 83% !important; }
   .carousel__btn { display: none; }
   .carousel__dots { display: flex; gap: 6px; margin-top: 24px; padding-left: max(var(--gutter), (100% - var(--content)) / 2); }
+  .js .carousel__progress { display: none; }
   .carousel__dots button { width: 6px; height: 6px; border-radius: 3px; background: rgb(31 26 23 / .2); transition: width .3s var(--ease-out), background-color .3s; position: relative; }
   .carousel__dots button::after { content: ""; position: absolute; inset: -10px -4px; }
   .carousel__dots button[aria-current="true"] { width: 18px; background: var(--wine); }
@@ -605,6 +665,7 @@ em { font-style: italic; }
   .diagram__board > .dbox { flex: none !important; }
   .dbox--login { align-self: flex-start; padding: 10px 16px; font-size: 14px; }
   .darrow { align-self: flex-start; margin: 26px 0 26px 26px; rotate: 90deg; }
+  .diagram figure + figure { --o: 0; }   /* staplade: varje diagram börjar sin egen ordning */
   .training__copy { padding-top: 0; }
   .qf { gap: 48px; margin-top: 48px; }
   .next a { font-size: 26px; }

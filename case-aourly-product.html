@@ -32,7 +32,7 @@
 <link rel="preload" href="fonts/playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function (d) { d.classList.add('js'); try { if (sessionStorage.getItem('intro-seen')) d.classList.add('no-intro'); else sessionStorage.setItem('intro-seen', '1'); } catch (e) {} })(document.documentElement)</script>
 <script src="js/main.js" defer></script>
 
 </head>
@@ -66,7 +66,7 @@
       <div><dt>Team</dt><dd>CEO, Developer</dd></div>
       <div><dt>Timeline</dt><dd>May 2026 – Present</dd></div>
     </dl>
-    <div class="showcase"><picture><source media="(max-width: 720px)" type="image/avif" srcset="img/aourly-product/hero-mobile-352.avif 352w, img/aourly-product/hero-mobile-706.avif 706w, img/aourly-product/hero-mobile-1058.avif 1058w" sizes="calc(100vw - 40px)" width="352" height="298"><source media="(max-width: 720px)" type="image/jpeg" srcset="img/aourly-product/hero-mobile-352.jpg 352w, img/aourly-product/hero-mobile-706.jpg 706w, img/aourly-product/hero-mobile-1058.jpg 1058w" sizes="calc(100vw - 40px)" width="352" height="298"><source type="image/avif" srcset="img/aourly-product/hero-640.avif 640w, img/aourly-product/hero-1220.avif 1220w, img/aourly-product/hero-2440.avif 2440w" sizes="(max-width: 1340px) calc(100vw - 40px), 1220px"><img src="img/aourly-product/hero-1220.jpg" srcset="img/aourly-product/hero-640.jpg 640w, img/aourly-product/hero-1220.jpg 1220w, img/aourly-product/hero-2440.jpg 2440w" sizes="(max-width: 1340px) calc(100vw - 40px), 1220px" width="640" height="366" alt="Three screens from the redesigned Aourly app: create menu, dashboard with income forecast, and project overview." fetchpriority="high" decoding="async"></picture></div>
+    <div class="showcase" style="view-transition-name:aourly-product"><picture><source media="(max-width: 720px)" type="image/avif" srcset="img/aourly-product/hero-mobile-352.avif 352w, img/aourly-product/hero-mobile-706.avif 706w, img/aourly-product/hero-mobile-1058.avif 1058w" sizes="calc(100vw - 40px)" width="352" height="298"><source media="(max-width: 720px)" type="image/jpeg" srcset="img/aourly-product/hero-mobile-352.jpg 352w, img/aourly-product/hero-mobile-706.jpg 706w, img/aourly-product/hero-mobile-1058.jpg 1058w" sizes="calc(100vw - 40px)" width="352" height="298"><source type="image/avif" srcset="img/aourly-product/hero-640.avif 640w, img/aourly-product/hero-1220.avif 1220w, img/aourly-product/hero-2440.avif 2440w" sizes="(max-width: 1340px) calc(100vw - 40px), 1220px"><img src="img/aourly-product/hero-1220.jpg" srcset="img/aourly-product/hero-640.jpg 640w, img/aourly-product/hero-1220.jpg 1220w, img/aourly-product/hero-2440.jpg 2440w" sizes="(max-width: 1340px) calc(100vw - 40px), 1220px" width="640" height="366" alt="Three screens from the redesigned Aourly app: create menu, dashboard with income forecast, and project overview." fetchpriority="high" decoding="async"></picture></div>
   </div>
 </header>
 
@@ -76,10 +76,10 @@
       <div class="section-head" data-reveal><div class="section-head__title"><span class="section-head__num">(01)</span><h2 id="impact-title">Impact</h2></div></div>
       <div class="rule" data-reveal></div>
       <div class="grid-2 impact">
-        <div data-reveal><h3>Simplified everyday administration</h3><p>Time tracking, expenses and invoicing were restructured into clearer, step-by-step workflows, shaped by where test participants were unsure what to do next.</p></div>
+        <div data-reveal style="--d:0"><h3>Simplified everyday administration</h3><p>Time tracking, expenses and invoicing were restructured into clearer, step-by-step workflows, shaped by where test participants were unsure what to do next.</p></div>
         <div data-reveal style="--d:1"><h3>A more connected product experience</h3><p>Assignments, time tracking, invoicing and financial management now share one structure and a consistent set of interaction patterns, so the product works as a single tool rather than a collection of separate features.</p></div>
-        <div data-reveal><h3>Clearer financial overview</h3><p>New financial overviews and AI insights present performance, expenses and available salary in a form designed to be read at a glance and acted on.</p></div>
-        <div data-reveal style="--d:1"><h3>A smoother start</h3><p>A redesigned onboarding introduces the product’s value and guides new users through setup step by step, informed by observations from usability testing.</p></div>
+        <div data-reveal style="--d:2"><h3>Clearer financial overview</h3><p>New financial overviews and AI insights present performance, expenses and available salary in a form designed to be read at a glance and acted on.</p></div>
+        <div data-reveal style="--d:3"><h3>A smoother start</h3><p>A redesigned onboarding introduces the product’s value and guides new users through setup step by step, informed by observations from usability testing.</p></div>
       </div>
       <figure class="feedback" data-reveal>
         <p class="label label--wine">User feedback</p>
@@ -94,7 +94,7 @@
       <div class="section-head" data-reveal><div class="section-head__title"><span class="section-head__num">(02)</span><h2 id="overview-title">Overview &amp; challenge</h2></div></div>
       <div class="rule" data-reveal></div>
       <div class="overview">
-        <div class="overview__context" data-reveal>
+        <div class="overview__context">
           <p>Aourly is an all-in-one platform for independent consultants, bringing together assignments, everyday administration and financial management.</p>
           <p>I joined Aourly during my internship, when an initial version of the application was already in place. As the company’s sole designer, I later took ownership of the product’s design, rethinking its visual identity, navigation and core user journeys.</p>
           <p>Working closely with the CEO and developer, I redesigned the application flow by flow, introduced new functionality and established a design system to support its continued development.</p>
@@ -139,9 +139,9 @@
           <p>I built Aourly’s design system from scratch in Figma. It is structured in layers: colour and typography foundations, semantic tokens that describe purpose rather than appearance, and a library of reusable components and interaction patterns built on top of them.</p>
           <p>Because components reference semantic tokens, light and dark mode run on the same components: switching theme changes token values, not designs. I designed and implemented dark mode across the application on this basis. The system gives the product one consistent design language, lets new features build on existing patterns, and gives development a shared vocabulary of named tokens and components to work from. Colour tokens were checked for contrast, so accessible colour combinations are built into the system rather than decided screen by screen.</p>
         </div>
-        <div class="ds__image" data-reveal style="--d:1"><picture><source type="image/avif" srcset="img/aourly-product/design-system-760.avif 760w, img/aourly-product/design-system-1512.avif 1512w" sizes="(max-width: 1024px) calc(100vw - 40px), 756px"><img src="img/aourly-product/design-system-1512.jpg" srcset="img/aourly-product/design-system-760.jpg 760w, img/aourly-product/design-system-1512.jpg 1512w" sizes="(max-width: 1024px) calc(100vw - 40px), 756px" width="760" height="522" alt="Overview of the Aourly component library: buttons, icons, forms, navigation, cards, dashboard widgets and more." loading="lazy" decoding="async"></picture></div>
+        <div class="ds__image" data-reveal="image" style="--d:1"><picture><source type="image/avif" srcset="img/aourly-product/design-system-760.avif 760w, img/aourly-product/design-system-1512.avif 1512w" sizes="(max-width: 1024px) calc(100vw - 40px), 756px"><img src="img/aourly-product/design-system-1512.jpg" srcset="img/aourly-product/design-system-760.jpg 760w, img/aourly-product/design-system-1512.jpg 1512w" sizes="(max-width: 1024px) calc(100vw - 40px), 756px" width="760" height="522" alt="Overview of the Aourly component library: buttons, icons, forms, navigation, cards, dashboard widgets and more." loading="lazy" decoding="async"></picture></div>
       </div>
-      <div class="darkmode" data-reveal>
+      <div class="darkmode" data-reveal="image">
         <p class="label">Dark mode</p>
         <div class="darkmode__track">
         <picture><source type="image/avif" srcset="img/aourly-product/dark-create-260.avif 260w, img/aourly-product/dark-create-520.avif 520w" sizes="(max-width: 720px) 200px, 250px"><img src="img/aourly-product/dark-create-520.jpg" srcset="img/aourly-product/dark-create-260.jpg 260w, img/aourly-product/dark-create-520.jpg 520w" sizes="(max-width: 720px) 200px, 250px" width="260" height="564" alt="Create menu in dark mode." loading="lazy" decoding="async"></picture>
@@ -157,14 +157,14 @@
       <div class="section-head" data-reveal><div class="section-head__title"><span class="section-head__num">(05)</span><h2 id="testing-title">User testing &amp; iteration</h2></div></div>
       <div class="rule" data-reveal></div>
       <div class="research">
-        <div class="research__context" data-reveal>
+        <div class="research__context">
           <p>I conducted task-based usability tests with five independent consultants to identify usability issues and refine the product based on real user behaviour.</p>
           <p>5 participants · August 2026 · Usability testing</p>
         </div>
         <div class="statement" data-reveal style="--d:1">
           <p class="label label--wine">Key insight</p>
           <p>Users generally understood the functionality once they found it, <em>but often had to figure out what to do next.</em></p>
-          <p>After the redesign, 5 of 5 participants completed onboarding and invoicing.</p>
+          <p>After the redesign, <span data-count="5">5</span> of 5 participants completed onboarding and invoicing.</p>
         </div>
       </div>
       <p class="label label--muted" style="margin-top:48px" data-reveal>From insights to design decisions</p>

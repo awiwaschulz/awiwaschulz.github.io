@@ -18,8 +18,21 @@
     });
   }
 
-  /* Tona in + glid upp när element kommer in i bild */
-  const items = document.querySelectorAll('[data-reveal]');
+  /* Räkna upp siffror (data-count) med samma ease-out som resten av sajten */
+  const countUp = (el) => {
+    const to = parseFloat(el.dataset.count);
+    if (reduce || isNaN(to)) return;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / 800);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  /* Reveals: tona in när element kommer in i bild. Varianter styrs i CSS via data-reveal="…" */
+  const items = document.querySelectorAll('[data-reveal], [data-count]');
   if (reduce || !('IntersectionObserver' in window)) {
     items.forEach((el) => el.classList.add('is-visible'));
   } else {
@@ -27,19 +40,21 @@
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-visible');
+        if (entry.target.dataset.count) countUp(entry.target);
         io.unobserve(entry.target);
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     items.forEach((el) => io.observe(el));
   }
 
-  /* Karusell: pilar (dator) och prickar (mobil/surfplatta) */
+  /* Karusell: pilar (dator), prickar (mobil/surfplatta) och positionsindikator */
   document.querySelectorAll('[data-carousel]').forEach((root) => {
     const track = root.querySelector('.carousel__track');
     const slides = [...track.children];
     const prev = root.querySelector('.carousel__btn--prev');
     const next = root.querySelector('.carousel__btn--next');
     const dots = [...root.parentElement.querySelectorAll('.carousel__dots button')];
+    const bar = root.parentElement.querySelector('.carousel__progress span');
     const behavior = reduce ? 'auto' : 'smooth';
     const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
 
@@ -58,9 +73,38 @@
       if (next) next.disabled = track.scrollLeft >= max;
       const i = track.scrollLeft >= max ? slides.length - 1 : current();
       dots.forEach((d, n) => d.setAttribute('aria-current', String(n === i)));
+      if (bar) {
+        /* Den synliga andelen är alltid ifylld; resten fylls i takt med scrollen */
+        const range = track.scrollWidth - track.clientWidth;
+        const seen = track.clientWidth / track.scrollWidth;
+        const p = range > 0 ? Math.min(1, track.scrollLeft / range) : 1;
+        bar.style.transform = `scaleX(${seen + (1 - seen) * p})`;
+      }
     };
     track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
     addEventListener('resize', update, { passive: true });
     update();
+  });
+
+  /* Prototyp-loopar: spela i bild, pausa utanför, alltid pausbar (WCAG 2.2.2) */
+  document.querySelectorAll('.media-loop').forEach((fig) => {
+    const video = fig.querySelector('video');
+    const btn = fig.querySelector('.media-loop__toggle');
+    if (!video || !btn) return;
+    if (!video.querySelector('source')) { fig.classList.add('is-static'); return; }   /* ingen video än: bara postern */
+
+    let userPaused = reduce;   /* reduced motion: ingen autoplay */
+    let inView = false;
+    const sync = () => {
+      const playing = inView && !userPaused;
+      if (playing) video.play().catch(() => {}); else video.pause();
+      btn.setAttribute('aria-pressed', String(userPaused));
+      btn.setAttribute('aria-label', userPaused ? 'Play animation' : 'Pause animation');
+    };
+    btn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.25 }).observe(video);
+    } else { inView = true; }
+    sync();
   });
 })();

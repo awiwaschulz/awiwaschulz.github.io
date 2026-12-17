@@ -32,7 +32,7 @@
 <link rel="preload" href="fonts/playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function (d) { d.classList.add('js'); try { if (sessionStorage.getItem('intro-seen')) d.classList.add('no-intro'); else sessionStorage.setItem('intro-seen', '1'); } catch (e) {} })(document.documentElement)</script>
 <script src="js/main.js" defer></script>
 
 </head>
@@ -66,7 +66,7 @@
       <div><dt>Project</dt><dd>Client project via Aourly</dd></div>
       <div><dt>Timeline</dt><dd>November 2026</dd></div>
     </dl>
-    <div class="showcase"><picture><source type="image/avif" srcset="img/squid-factor/hero-640.avif 640w, img/squid-factor/hero-1220.avif 1220w, img/squid-factor/hero-2440.avif 2440w" sizes="(max-width: 1340px) calc(100vw - 40px), 1220px"><img src="img/squid-factor/hero-1220.jpg" srcset="img/squid-factor/hero-640.jpg 640w, img/squid-factor/hero-1220.jpg 1220w, img/squid-factor/hero-2440.jpg 2440w" sizes="(max-width: 1340px) calc(100vw - 40px), 1220px" width="640" height="366" alt="The redesigned Squid Factor dashboard on a laptop, showing next step, weekly goal and training progress." fetchpriority="high" decoding="async"></picture></div>
+    <div class="showcase" style="view-transition-name:squid-factor"><picture><source type="image/avif" srcset="img/squid-factor/hero-640.avif 640w, img/squid-factor/hero-1220.avif 1220w, img/squid-factor/hero-2440.avif 2440w" sizes="(max-width: 1340px) calc(100vw - 40px), 1220px"><img src="img/squid-factor/hero-1220.jpg" srcset="img/squid-factor/hero-640.jpg 640w, img/squid-factor/hero-1220.jpg 1220w, img/squid-factor/hero-2440.jpg 2440w" sizes="(max-width: 1340px) calc(100vw - 40px), 1220px" width="640" height="366" alt="The redesigned Squid Factor dashboard on a laptop, showing next step, weekly goal and training progress." fetchpriority="high" decoding="async"></picture></div>
   </div>
 </header>
 
@@ -76,7 +76,7 @@
       <div class="section-head" data-reveal><div class="section-head__title"><span class="section-head__num">(01)</span><h2 id="overview-title">Overview &amp; challenge</h2></div></div>
       <div class="rule" data-reveal></div>
       <div class="overview">
-        <div class="overview__context" data-reveal>
+        <div class="overview__context">
           <p>Squid Factor is a digital training platform that helps users prepare for recruitment assessments. The client wanted to address a retention challenge: many users cancelled their subscription after a period of use.</p>
           <p>The existing experience centred on finding and completing individual tests, with little guidance on what to practise next or how to keep developing. My task was to rethink the training experience and give users reasons to continue beyond their first assessment.</p>
         </div>
@@ -92,14 +92,14 @@
     <div class="wrap">
       <div class="section-head" data-reveal><div class="section-head__title"><span class="section-head__num">(02)</span><h2 id="ia-title">From test library to personal training</h2></div></div>
       <div class="rule" data-reveal></div>
-      <p class="lead" data-reveal>The test library used to be the platform’s entry point. I separated discovery from training and introduced a personal dashboard as the new starting point.</p>
+      <p class="lead">The test library used to be the platform’s entry point. I separated discovery from training and introduced a personal dashboard as the new starting point.</p>
       <div class="diagram" style="margin-top:40px">
         <figure data-reveal>
           <p class="label label--muted">Before</p>
           <div class="diagram__board">
-            <div class="dbox dbox--login">Log in</div>
-            <img class="darrow" src="img/squid-factor/diagram-arrow-1.svg" width="45" height="9" alt="leads to">
-            <div class="dbox dbox--list" style="flex:1">
+            <div class="dbox dbox--login" style="--i:0">Log in</div>
+            <img class="darrow" style="--i:1" src="img/squid-factor/diagram-arrow-1.svg" width="45" height="9" alt="leads to">
+            <div class="dbox dbox--list" style="--i:2;flex:1">
               <p class="k">Entry point</p><p class="h">Test library</p>
               <ul><li>Ongoing tests</li><li>Search and test categories</li><li>Personality tests</li><li>Webinars</li></ul>
             </div>
@@ -109,14 +109,14 @@
         <figure data-reveal style="--d:1">
           <p class="label label--wine">After</p>
           <div class="diagram__board">
-            <div class="dbox dbox--login">Log in</div>
-            <img class="darrow" src="img/squid-factor/diagram-arrow-2.svg" width="35" height="9" alt="leads to">
-            <div class="dbox dbox--list dbox--accent" style="flex:1.25">
+            <div class="dbox dbox--login" style="--i:0">Log in</div>
+            <img class="darrow" style="--i:1" src="img/squid-factor/diagram-arrow-2.svg" width="35" height="9" alt="leads to">
+            <div class="dbox dbox--list dbox--accent" style="--i:2;flex:1.25">
               <p class="k">Entry point</p><p class="h">Dashboard</p>
               <ul><li>Next step</li><li>Daily training</li><li>Weekly goal</li><li>Progress</li></ul>
             </div>
-            <img class="darrow" src="img/squid-factor/diagram-arrow-3.svg" width="19" height="9" alt="links to">
-            <div class="dbox dbox--list" style="flex:1">
+            <img class="darrow" style="--i:3" src="img/squid-factor/diagram-arrow-3.svg" width="19" height="9" alt="links to">
+            <div class="dbox dbox--list" style="--i:4;flex:1">
               <p class="k">Discovery</p><p class="h">Test library</p>
               <ul><li>Search</li><li>Categories</li><li>Test cards</li></ul>
             </div>
@@ -131,10 +131,18 @@
     <div class="wrap">
       <div class="section-head" data-reveal><div class="section-head__title"><span class="section-head__num">(03)</span><h2 id="engage-title">Designing for continued engagement</h2></div></div>
       <div class="rule" data-reveal></div>
-      <p class="lead" data-reveal>Each part of the dashboard is designed to lower the threshold for the next training session.</p>
+      <p class="lead">Each part of the dashboard is designed to lower the threshold for the next training session.</p>
       <div class="pair" style="margin-top:40px">
-        <div class="shot shot--shadow" data-reveal><picture><source type="image/avif" srcset="img/squid-factor/dashboard-next-step-600.avif 600w, img/squid-factor/dashboard-next-step-1192.avif 1192w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 596px"><img src="img/squid-factor/dashboard-next-step-1192.jpg" srcset="img/squid-factor/dashboard-next-step-600.jpg 600w, img/squid-factor/dashboard-next-step-1192.jpg 1192w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 596px" width="600" height="336" alt="Dashboard detail: a recommended next step with a button to start training." loading="lazy" decoding="async"></picture></div>
-        <div class="shot shot--shadow" data-reveal style="--d:1"><picture><source type="image/avif" srcset="img/squid-factor/dashboard-progress-600.avif 600w, img/squid-factor/dashboard-progress-1192.avif 1192w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 596px"><img src="img/squid-factor/dashboard-progress-1192.jpg" srcset="img/squid-factor/dashboard-progress-600.jpg 600w, img/squid-factor/dashboard-progress-1192.jpg 1192w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 596px" width="600" height="336" alt="Dashboard detail: weekly goal, daily exercise and progress per skill." loading="lazy" decoding="async"></picture></div>
+        <!-- TODO: byt till en riktig prototyp-loop (5–10 s) när den är exporterad från Figma.
+             Lägg till källorna i <video>, t.ex.:
+               <source src="video/squid-factor/next-step.webm" type="video/webm">
+               <source src="video/squid-factor/next-step.mp4" type="video/mp4">
+             Utan källor visas bara postern och paus/play-knappen döljs. -->
+        <figure class="media-loop shot shot--shadow" data-reveal="image">
+          <video muted loop playsinline preload="none" width="1192" height="668" poster="img/squid-factor/dashboard-next-step-1192.jpg" aria-label="Dashboard detail: a recommended next step with a button to start training."></video>
+          <button class="media-loop__toggle" type="button" aria-label="Pause animation" aria-pressed="false"></button>
+        </figure>
+        <div class="shot shot--shadow" data-reveal="image" style="--d:1"><picture><source type="image/avif" srcset="img/squid-factor/dashboard-progress-600.avif 600w, img/squid-factor/dashboard-progress-1192.avif 1192w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 596px"><img src="img/squid-factor/dashboard-progress-1192.jpg" srcset="img/squid-factor/dashboard-progress-600.jpg 600w, img/squid-factor/dashboard-progress-1192.jpg 1192w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 596px" width="600" height="336" alt="Dashboard detail: weekly goal, daily exercise and progress per skill." loading="lazy" decoding="async"></picture></div>
       </div>
       <div class="grid-3 numbered numbered--inline" style="margin-top:56px">
         <div data-reveal style="--d:0"><h3><span class="num">01.</span><span class="t">Providing a clear next step</span></h3><p>Personalised recommendations and contextual actions show users what to practise next, so they don’t have to plan their training from scratch every time they log in.</p></div>
@@ -148,21 +156,21 @@
     <div class="wrap">
       <div class="section-head" data-reveal><div class="section-head__title"><span class="section-head__num">(04)</span><h2 id="journey-title">Adapting to the user journey</h2></div></div>
       <div class="rule" data-reveal></div>
-      <p class="lead" data-reveal>The dashboard adapts to where users are in their training journey, so they always meet relevant content and a clear next step.</p>
+      <p class="lead">The dashboard adapts to where users are in their training journey, so they always meet relevant content and a clear next step.</p>
       <div class="states numbered numbered--inline" style="margin-top:40px">
-        <figure data-reveal>
+        <figure data-reveal="image" style="--d:0">
           <div class="shot"><picture><source type="image/avif" srcset="img/squid-factor/state-getting-started-600.avif 600w, img/squid-factor/state-getting-started-1200.avif 1200w, img/squid-factor/state-getting-started-1454.avif 1454w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 582px"><img src="img/squid-factor/state-getting-started-1200.jpg" srcset="img/squid-factor/state-getting-started-600.jpg 600w, img/squid-factor/state-getting-started-1200.jpg 1200w, img/squid-factor/state-getting-started-1454.jpg 1454w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 582px" width="600" height="374" alt="Dashboard state for a new user with a clear first step." loading="lazy" decoding="async"></picture></div>
           <figcaption><h3><span class="num">01.</span><span class="t">Getting started</span><span class="sub">— New user</span></h3><p>A clear first step, guidance on how to begin and an introduction to the value of regular practice.</p></figcaption>
         </figure>
-        <figure data-reveal style="--d:1">
+        <figure data-reveal="image" style="--d:1">
           <div class="shot"><picture><source type="image/avif" srcset="img/squid-factor/state-first-milestone-600.avif 600w, img/squid-factor/state-first-milestone-1200.avif 1200w, img/squid-factor/state-first-milestone-1454.avif 1454w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 582px"><img src="img/squid-factor/state-first-milestone-1200.jpg" srcset="img/squid-factor/state-first-milestone-600.jpg 600w, img/squid-factor/state-first-milestone-1200.jpg 1200w, img/squid-factor/state-first-milestone-1454.jpg 1454w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 582px" width="600" height="374" alt="Dashboard state after the first exercise, with feedback and recommendations." loading="lazy" decoding="async"></picture></div>
           <figcaption><h3><span class="num">02.</span><span class="t">First milestone</span><span class="sub">— After the first exercise</span></h3><p>Feedback on the first exercise, concrete recommendations and encouragement to keep going.</p></figcaption>
         </figure>
-        <figure data-reveal>
+        <figure data-reveal="image" style="--d:2">
           <div class="shot"><picture><source type="image/avif" srcset="img/squid-factor/state-returning-600.avif 600w, img/squid-factor/state-returning-1200.avif 1200w, img/squid-factor/state-returning-1454.avif 1454w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 582px"><img src="img/squid-factor/state-returning-1200.jpg" srcset="img/squid-factor/state-returning-600.jpg 600w, img/squid-factor/state-returning-1200.jpg 1200w, img/squid-factor/state-returning-1454.jpg 1454w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 582px" width="600" height="374" alt="Dashboard state for a returning user with resume training and progress." loading="lazy" decoding="async"></picture></div>
           <figcaption><h3><span class="num">03.</span><span class="t">Building momentum</span><span class="sub">— Returning user</span></h3><p>The option to resume training, follow progress and work towards personal goals.</p></figcaption>
         </figure>
-        <figure data-reveal style="--d:1">
+        <figure data-reveal="image" style="--d:3">
           <div class="shot"><picture><source type="image/avif" srcset="img/squid-factor/state-beyond-600.avif 600w, img/squid-factor/state-beyond-1200.avif 1200w, img/squid-factor/state-beyond-1454.avif 1454w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 582px"><img src="img/squid-factor/state-beyond-1200.jpg" srcset="img/squid-factor/state-beyond-600.jpg 600w, img/squid-factor/state-beyond-1200.jpg 1200w, img/squid-factor/state-beyond-1454.jpg 1454w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 582px" width="600" height="374" alt="Dashboard state after the assessment, suggesting new goals and training." loading="lazy" decoding="async"></picture></div>
           <figcaption><h3><span class="num">04.</span><span class="t">Beyond the assessment</span><span class="sub">— Continued learning</span></h3><p>New goals and relevant training opportunities once the original recruitment assessment is done.</p></figcaption>
         </figure>
@@ -178,26 +186,26 @@
     <div class="wrap">
       <div class="section-head" data-reveal><div class="section-head__title"><span class="section-head__num">(05)</span><h2 id="training-title">Refining the training experience</h2></div></div>
       <div class="rule" data-reveal></div>
-      <p class="lead" data-reveal>Beyond the dashboard, I refined the core training experience to make practice more focused and informative, with a consistent visual language across the product. Colour contrast was checked across the redesigned interface to keep text and controls easy to read.</p>
+      <p class="lead">Beyond the dashboard, I refined the core training experience to make practice more focused and informative, with a consistent visual language across the product. Colour contrast was checked across the redesigned interface to keep text and controls easy to read.</p>
       <div class="training numbered" style="margin-top:48px">
         <div class="training__copy" data-reveal><h3><span class="num">01.</span><span class="t">Creating a more structured training room</span></h3><p>I centred the training room on the selected assessment, removed unrelated content and made the difference between practice with feedback and timed simulations clear before users start.</p></div>
         <div class="before-after">
-          <figure data-reveal>
+          <figure data-reveal="image">
             <p class="label label--muted">Before</p>
             <div class="tall-shot"><picture><source type="image/avif" srcset="img/squid-factor/training-room-before-460.avif 460w, img/squid-factor/training-room-before-920.avif 920w, img/squid-factor/training-room-before-1150.avif 1150w" sizes="(max-width: 720px) 100vw, (max-width: 1340px) 40vw, 460px"><img src="img/squid-factor/training-room-before-920.png" srcset="img/squid-factor/training-room-before-460.png 460w, img/squid-factor/training-room-before-920.png 920w, img/squid-factor/training-room-before-1150.png 1150w" sizes="(max-width: 720px) 100vw, (max-width: 1340px) 40vw, 460px" width="460" height="658" alt="The original training room with mixed, unrelated content." loading="lazy" decoding="async"></picture></div>
           </figure>
-          <figure data-reveal style="--d:1">
+          <figure data-reveal="image" style="--d:1">
             <p class="label label--wine">After</p>
             <div class="tall-shot"><picture><source type="image/avif" srcset="img/squid-factor/training-room-after-460.avif 460w, img/squid-factor/training-room-after-920.avif 920w, img/squid-factor/training-room-after-1150.avif 1150w" sizes="(max-width: 720px) 100vw, (max-width: 1340px) 40vw, 460px"><img src="img/squid-factor/training-room-after-920.png" srcset="img/squid-factor/training-room-after-460.png 460w, img/squid-factor/training-room-after-920.png 920w, img/squid-factor/training-room-after-1150.png 1150w" sizes="(max-width: 720px) 100vw, (max-width: 1340px) 40vw, 460px" width="460" height="658" alt="The redesigned training room focused on the selected assessment, with practice and simulation options." loading="lazy" decoding="async"></picture></div>
           </figure>
         </div>
       </div>
       <div class="qf numbered">
-        <figure data-reveal>
+        <figure data-reveal="image">
           <div class="shot shot--shadow"><picture><source type="image/avif" srcset="img/squid-factor/question-view-580.avif 580w, img/squid-factor/question-view-1160.avif 1160w, img/squid-factor/question-view-1440.avif 1440w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 578px"><img src="img/squid-factor/question-view-1160.jpg" srcset="img/squid-factor/question-view-580.jpg 580w, img/squid-factor/question-view-1160.jpg 1160w, img/squid-factor/question-view-1440.jpg 1440w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 578px" width="580" height="362" alt="The redesigned question view without the yellow header, focused on the exercise." loading="lazy" decoding="async"></picture></div>
           <figcaption><h3><span class="num">02.</span><span class="t">Reducing distractions during practice</span></h3><p>I removed the prominent yellow header and other visual distractions, keeping the exercise at the centre of the experience.</p></figcaption>
         </figure>
-        <figure data-reveal style="--d:1">
+        <figure data-reveal="image" style="--d:1">
           <div class="shot shot--shadow"><picture><source type="image/avif" srcset="img/squid-factor/feedback-580.avif 580w, img/squid-factor/feedback-1160.avif 1160w, img/squid-factor/feedback-1440.avif 1440w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 578px"><img src="img/squid-factor/feedback-1160.jpg" srcset="img/squid-factor/feedback-580.jpg 580w, img/squid-factor/feedback-1160.jpg 1160w, img/squid-factor/feedback-1440.jpg 1440w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) 48vw, 578px" width="580" height="362" alt="The redesigned feedback view with the exercise next to a step-by-step solution." loading="lazy" decoding="async"></picture></div>
           <figcaption><h3><span class="num">03.</span><span class="t">Making feedback easier to understand</span></h3><p>I replaced the long vertical explanation with a two-column layout, showing the exercise and answers next to a step-by-step solution.</p></figcaption>
         </figure>
