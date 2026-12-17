@@ -424,6 +424,8 @@ em { font-style: italic; }
 
   /* Bilder: tona in + lätt skala */
   .js [data-reveal="image"] { transform: scale(.98); transition-duration: .6s, .8s; }
+  /* Case-korten i karusellen: skala i stället för att glida upp, så att spåret aldrig får vertikal överhöjd (annars kan scrollhjulet fastna där) */
+  .js .carousel__track > li[data-reveal] { transform: scale(.98); }
 
   /* Sektionslinjer ritas från vänster */
   .js .rule[data-reveal] { opacity: 1; transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease-out); }
@@ -630,8 +632,8 @@ html.js.no-intro .intro *, html.js.no-intro .intro *::after { animation: none; }
   .menu-toggle { display: block; position: relative; width: 44px; height: 44px; margin-right: -8px; }
   /* båda strecken ligger i exakt mitten och flyttas bara med transform (samma funktionslista = mjuk övergång till kryss) */
   .menu-toggle span { position: absolute; left: 50%; top: 50%; width: 24px; height: 1.5px; margin: -.75px 0 0 -12px; background: var(--red); border-radius: 1px; transition: transform .35s var(--ease-out); }
-  .menu-toggle span:first-child { transform: translateY(-3px) rotate(0deg); }
-  .menu-toggle span:last-child { transform: translateY(3px) rotate(0deg); }
+  .menu-toggle span:first-child { transform: translateY(-3.75px) rotate(0deg); }
+  .menu-toggle span:last-child { transform: translateY(3.75px) rotate(0deg); }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(0) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(0) rotate(-45deg); }
   .nav { grid-column: 1 / -1; justify-self: stretch; display: none; }
