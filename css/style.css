@@ -180,10 +180,16 @@ em { font-style: italic; }
 .about-copy { width: 630px; max-width: 100%; display: grid; gap: 28px; }
 .about-copy h3 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.1; letter-spacing: -.01em; color: var(--beige); }
 .about-copy .prose { display: grid; gap: 27px; font-size: 17px; line-height: 1.6; letter-spacing: .01em; color: rgb(245 244 231 / .85); }
-.btn-outline { justify-self: start; display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border: 1px solid rgb(245 244 231 / .8); border-radius: 4px; font-size: 16px; font-weight: 500; line-height: 1.2; color: var(--beige); transition: background-color .3s, color .3s; }
-.btn-outline:hover { background: var(--beige); color: var(--wine-dark); }
+.btn-outline { justify-self: start; display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border: 1px solid rgb(245 244 231 / .8); border-radius: 4px; font-size: 16px; font-weight: 500; line-height: 1.2; color: var(--beige); transition: background-color .3s, border-color .3s; }
 .btn-outline span { transition: transform .3s var(--ease-out); }
-.btn-outline:hover span { transform: translateX(4px); }
+/* hover: en mörkare vinröd ton sveper in från vänster, kanten blir helt ljus och pilen glider; bara med mus så att den inte fastnar på mobil */
+.btn-outline { position: relative; isolation: isolate; overflow: hidden; }
+.btn-outline::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(0 0 0 / .13); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease-out); }
+@media (hover: hover) {
+  .btn-outline:hover { border-color: var(--beige); }
+  .btn-outline:hover::before { transform: scaleX(1); }
+  .btn-outline:hover span { transform: translateX(4px); }
+}
 
 .photo-stack { position: absolute; right: -8px; top: var(--stack-top, 286px); width: 605px; height: 676px; z-index: 3; pointer-events: none; }
 .photo-stack__portrait, .photo-stack__laptop { position: absolute; overflow: hidden; }
